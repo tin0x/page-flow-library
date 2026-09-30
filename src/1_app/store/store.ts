@@ -1,7 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
+import supabaseApi from '@shared/api/supabase/supabaseApi';
 
 const store = configureStore({
-  reducer: {},
+  reducer: {
+    [supabaseApi.reducerPath]: supabaseApi.reducer,
+  },
   middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
 });
 

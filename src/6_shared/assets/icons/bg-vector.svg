@@ -1,0 +1,10 @@
+<svg viewBox="0 0 2090.05 1151.2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2090.051270" height="1151.199951" fill="none" customFrame="#000000">
+	<defs>
+		<linearGradient id="paint_linear_2" x1="579.197876" x2="912.745422" y1="-230.838135" y2="1601.70752" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(250,124,84)" offset="0" stop-opacity="1" />
+			<stop stop-color="rgb(236,44,90)" offset="1" stop-opacity="1" />
+		</linearGradient>
+	</defs>
+	<path id="Vector 2" d="M440.427 558.851C212.045 510.169 0 1077.08 0 1077.08L12.8057 0L2053.94 0L1660.73 283.012C1660.73 283.012 1059.91 766.659 851.622 774.94C643.339 783.221 643.71 602.183 440.427 558.851Z" fill="url(#paint_linear_2)" fill-rule="evenodd" transform="matrix(0.999399,-0.0346693,0.0346693,0.999399,0,73.9761)" />
+	<path id="Vector 2" d="M440.427 558.851C643.71 602.183 643.339 783.221 851.622 774.94C1059.91 766.659 1660.73 283.012 1660.73 283.012L2053.94 0L12.8057 0L0 1077.08C0 1077.08 212.045 510.169 440.427 558.851Z" fill-rule="evenodd" stroke="rgb(0,0,0)" stroke-opacity="0" stroke-linecap="round" stroke-width="5.000000" transform="matrix(0.999399,-0.0346693,0.0346693,0.999399,0,73.9761)" />
+</svg>
