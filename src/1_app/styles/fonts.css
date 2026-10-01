@@ -1,11 +1,17 @@
 @font-face {
   font-family: 'Inter';
-  src: url('@shared/fonts/Inter-VariableFont.wght.woff2') format('woff2');
+  src: url('@shared/assets/fonts/Inter-VariableFont.wght.woff2') format('woff2');
   font-weight: 400 700;
 }
 
 @font-face {
   font-family: 'DS-Digital';
-  src: url('@shared/fonts/DS-Digital.woff2') format('woff2');
+  src: url('@shared/assets/fonts/DS-Digital.woff2') format('woff2');
   font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Revue';
+  src: url('@shared/assets/fonts/Revue.woff2') format('woff2');
+  font-weight: 700;
 }

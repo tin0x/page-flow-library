@@ -4,7 +4,7 @@ import type { LayoutFormWrapperProps } from '@shared/ui/layout-form-wrapper/type
 
 const LayoutFormWrapper = ({ className, children }: LayoutFormWrapperProps) => {
   return (
-    <div className={cn('relative flex-1', className)}>
+    <div className={cn('relative flex-1 overflow-hidden', className)}>
       <BgVector className={cn('absolute -top-20 -left-10')} />
       {children}
     </div>

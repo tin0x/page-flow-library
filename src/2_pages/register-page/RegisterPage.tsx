@@ -12,7 +12,7 @@ const RegisterPage = () => {
           linkText="Login now"
           hintPath="/login"
         >
-          Test
+          test
         </FormWrapper>
       </section>
     </LayoutFormWrapper>
