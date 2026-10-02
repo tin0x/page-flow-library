@@ -8,7 +8,7 @@ const RegisterPage = () => {
       <section className="absolute top-1/2 left-1/2 z-1000 w-1/3 -translate-1/2">
         <FormWrapper
           title="Registration"
-          subtitle="For Both Staff & Students"
+          subtitle="For home & research use"
           hintText="Already a User?"
           linkText="Login now"
           hintPath="/login"
