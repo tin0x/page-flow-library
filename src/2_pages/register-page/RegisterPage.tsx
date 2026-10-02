@@ -1,3 +1,4 @@
+import Register from '@features/register/ui/Register';
 import FormWrapper from '@shared/ui/form-wrapper/FormWrapper';
 import LayoutFormWrapper from '@shared/ui/layout-form-wrapper/LayoutFormWrapper';
 
@@ -12,7 +13,7 @@ const RegisterPage = () => {
           linkText="Login now"
           hintPath="/login"
         >
-          test
+          <Register />
         </FormWrapper>
       </section>
     </LayoutFormWrapper>
