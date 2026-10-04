@@ -1,3 +1,4 @@
+import Login from '@features/login/ui/Login';
 import FormWrapper from '@shared/ui/form-wrapper/FormWrapper';
 import LayoutFormWrapper from '@shared/ui/layout-form-wrapper/LayoutFormWrapper';
 
@@ -10,9 +11,9 @@ const LoginPage = () => {
           subtitle="Sign in to continue to your digital library"
           hintPath="/register"
           hintText="New User?"
-          linkText='Register Here'
+          linkText="Register Here"
         >
-          Test
+          <Login />
         </FormWrapper>
       </section>
     </LayoutFormWrapper>
