@@ -1,8 +1,11 @@
 import Login from '@features/login/ui/Login';
+import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import FormWrapper from '@shared/ui/form-wrapper/FormWrapper';
 import LayoutFormWrapper from '@shared/ui/layout-form-wrapper/LayoutFormWrapper';
 
 const LoginPage = () => {
+  useToggleTitle('Login');
+
   return (
     <LayoutFormWrapper>
       <section className="absolute top-1/2 left-1/2 z-1000 w-1/3 -translate-1/2">

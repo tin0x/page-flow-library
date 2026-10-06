@@ -16,7 +16,7 @@ const router = createBrowserRouter([
         element: <ProtectedRoute />,
         children: [
           {
-            path: 'home',
+            index: true,
             element: <HomePage />,
           },
         ],
