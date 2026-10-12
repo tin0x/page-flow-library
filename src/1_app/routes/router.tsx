@@ -1,7 +1,7 @@
 import AuthLayout from '@app/layouts/AuthLayout';
 import Layout from '@app/layouts/Layout';
 import ProtectedOnlyPublic from '@app/routes/ProtectedOnlyPublic';
-import ProtectedRoute from '@app/routes/ProtectedRoute';
+// import ProtectedRoute from '@app/routes/ProtectedRoute';
 import HomePage from '@pages/home-page/HomePage';
 import LoginPage from '@pages/login-page/LoginPage';
 import RegisterPage from '@pages/register-page/RegisterPage';
@@ -13,13 +13,8 @@ const router = createBrowserRouter([
     path: '/',
     children: [
       {
-        element: <ProtectedRoute />,
-        children: [
-          {
-            index: true,
-            element: <HomePage />,
-          },
-        ],
+        index: true,
+        element: <HomePage />,
       },
     ],
   },
