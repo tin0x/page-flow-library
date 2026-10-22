@@ -19,4 +19,8 @@ export default defineConfig({
       '@shared': path.resolve(process.cwd(), './src/6_shared'),
     },
   },
+  server: {
+    host: true,
+    port: 5173,
+  },
 });

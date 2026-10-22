@@ -1,3 +1,7 @@
+* {
+  cursor: none;
+}
+
 html,
 body {
   height: 100%;
@@ -16,4 +20,14 @@ html {
   flex-direction: column;
   flex: 1;
   height: 100dvh;
+}
+
+@media (hover: none) or (pointer: coarse) {
+  * {
+    cursor: auto !important;
+  }
+
+  #custom-cursor {
+    display: none !important;
+  }
 }
