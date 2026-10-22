@@ -1,0 +1,17 @@
+import type { PrintDate } from '@features/print-date/types';
+
+const getPrintDate = (now: Date): PrintDate => {
+  const time = Intl.DateTimeFormat('en-GB', {
+    timeStyle: 'short',
+  }).format(now);
+
+  const date = Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(now);
+
+  return { time, date };
+};
+
+export default getPrintDate;

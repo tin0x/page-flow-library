@@ -10,14 +10,14 @@ const AsideWidget = ({ className }: AsideWidgetProps) => {
       <div className="flex flex-col gap-25">
         <Logo path="/" />
         <nav>
-          <ul className="flex flex-col gap-8">
+          <ul className="flex flex-col">
             {navigationLinks.map((link) => (
               <li key={link.name}>
                 <NavLink
                   className={({ isActive }) =>
                     cn(
-                      'text-secondary hover:text-primary focus-visible:text-primary flex items-center gap-4 outline-none transition-colors',
-                      { 'text-primary': isActive }
+                      'text-secondary hover:text-primary focus-visible:text-primary flex items-center gap-4 py-5 transition-colors outline-none',
+                      { 'text-primary': isActive },
                     )
                   }
                   to={link.path}
@@ -41,14 +41,16 @@ const AsideWidget = ({ className }: AsideWidgetProps) => {
           </ul>
         </nav>
       </div>
-      <ul className="flex flex-col gap-3.5">
+      <ul className="flex flex-col">
         {helpLinks.map((link) => (
           <li key={link.label}>
             <NavLink
               className={({ isActive }) =>
                 cn(
-                  'text-secondary hover:text-primary focus-visible:text-primary outline-none transition-colors',
-                  { 'text-primary': isActive }
+                  'text-secondary block hover:text-primary focus-visible:text-primary py-3.5 transition-colors outline-none',
+                  {
+                    'text-primary': isActive,
+                  },
                 )
               }
               to={link.path}
