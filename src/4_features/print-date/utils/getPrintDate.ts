@@ -3,13 +3,16 @@ import type { PrintDate } from '@features/print-date/types';
 const getPrintDate = (now: Date): PrintDate => {
   const time = Intl.DateTimeFormat('en-GB', {
     timeStyle: 'short',
+    hour12: true,
   }).format(now);
 
   const date = Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-  }).format(now);
+  })
+    .format(now)
+    .replace(/\s/g, '-');
 
   return { time, date };
 };

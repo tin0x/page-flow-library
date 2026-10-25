@@ -7,7 +7,7 @@ const buttonStyle: Record<ButtonStyleVariant, string> = {
   dark: 'bg-primary text-white',
 };
 
-const Button = ({ className, variant, children }: ButtonProps) => {
+const Button = ({ className, variant, children, ...rest }: ButtonProps) => {
   return (
     <button
       className={cn(
@@ -15,6 +15,7 @@ const Button = ({ className, variant, children }: ButtonProps) => {
         buttonStyle[variant],
         className,
       )}
+      {...rest}
     >
       {children}
     </button>

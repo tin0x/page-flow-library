@@ -3,7 +3,7 @@ import { useEffect, type RefObject } from 'react';
 const useClickOutside = (ref: RefObject<HTMLElement | null>, callback: () => void) => {
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      if (ref && ref.current?.contains(e.target as Node)) {
+      if (ref.current && !ref.current?.contains(e.target as Node)) {
         callback();
       }
     };

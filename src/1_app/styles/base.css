@@ -2,6 +2,11 @@
   cursor: none;
 }
 
+#root {
+  --skeleton-base-color: rgb(205, 196, 196);
+  --skeleton-highlight-color: rgba(225, 225, 225, 0.4);
+}
+
 html,
 body {
   height: 100%;
