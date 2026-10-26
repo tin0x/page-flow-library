@@ -1,6 +1,6 @@
 export type InputProps = {
   isPassword?: boolean;
   isSearch?: boolean;
-  handle?: () => void;
+  handleForButton?: () => void;
   classNameInput?: string;
 } & React.ComponentPropsWithRef<'input'>;

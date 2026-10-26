@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const usePointerMove = ( ref : React.RefObject<HTMLDivElement | null> ) => {
+const usePointerMove = (ref: React.RefObject<HTMLDivElement | null>) => {
   useEffect(() => {
     const cursor = ref.current;
 

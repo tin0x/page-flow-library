@@ -1,13 +1,18 @@
-import type { CursorProps } from '@shared/ui/cursor/types';
+import usePointerMove from '@shared/ui/cursor/usePointerMove';
+import { useRef } from 'react';
+import { createPortal } from 'react-dom';
 
-const Cursor = ({ ref }: CursorProps) => {
-  return (
+const Cursor = () => {
+  const cursorRef = useRef<HTMLDivElement | null>(null);
+  usePointerMove(cursorRef);
+
+  return createPortal(
     <div
-      className="border-accent text-accent rounded-circle pointer-events-none fixed z-9999  h-7 w-7 border-4"
-      id='custom-cursor'
-      ref={ref}
-    >
-    </div>
+      className="border-accent pointer-events-none fixed top-0 left-0 z-9999 h-7 w-7 rounded-full border-4"
+      id="custom-cursor"
+      ref={cursorRef}
+    ></div>,
+    document.body,
   );
 };
 
