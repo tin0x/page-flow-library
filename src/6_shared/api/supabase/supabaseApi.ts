@@ -1,8 +1,9 @@
 import { createApi, fakeBaseQuery } from '@reduxjs/toolkit/query/react';
+import type { AppError } from '@shared/api/supabase/createAppError';
 
 const supabaseApi = createApi({
   reducerPath: 'supabaseApi',
-  baseQuery: fakeBaseQuery(),
+  baseQuery: fakeBaseQuery<AppError>(),
   endpoints: () => ({}),
 });
 
