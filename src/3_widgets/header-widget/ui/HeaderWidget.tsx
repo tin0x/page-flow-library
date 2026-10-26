@@ -1,11 +1,7 @@
-import PrintDate from '@features/print-date/ui/PrintDate';
+import type { HeaderWidgetProps } from '@widgets/header-widget/types';
 
-const HeaderWidget = () => {
-  return (
-    <header className="flex items-center justify-between">
-      <PrintDate />
-    </header>
-  );
+const HeaderWidget = ({ children }: HeaderWidgetProps) => {
+  return <header className="flex items-center justify-between">{children}</header>;
 };
 
 export default HeaderWidget;

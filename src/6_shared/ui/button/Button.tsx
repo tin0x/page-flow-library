@@ -11,8 +11,8 @@ const Button = ({ className, variant, children, ...rest }: ButtonProps) => {
   return (
     <button
       className={cn(
-        'w-full cursor-pointer rounded-md p-4 font-bold transition-transform duration-300 hover:scale-95',
-        buttonStyle[variant],
+        'w-full cursor-pointer rounded-md p-4 font-bold transition-transform duration-300 hover:scale-95 disabled:cursor-not-allowed disabled:opacity-50',
+        variant ? buttonStyle[variant] : '',
         className,
       )}
       {...rest}

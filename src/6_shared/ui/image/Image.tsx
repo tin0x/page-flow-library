@@ -41,7 +41,6 @@ const Image = ({ type, src, className, ...rest }: ImageProps) => {
 
       <img
         className="h-full w-full object-cover"
-        key={src}
         src={currentImage}
         {...rest}
         onLoad={() => setIsLoading(false)}
