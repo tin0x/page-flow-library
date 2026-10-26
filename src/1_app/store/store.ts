@@ -5,7 +5,7 @@ const store = configureStore({
   reducer: {
     [supabaseApi.reducerPath]: supabaseApi.reducer,
   },
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(supabaseApi.middleware),
 });
 
 export default store;

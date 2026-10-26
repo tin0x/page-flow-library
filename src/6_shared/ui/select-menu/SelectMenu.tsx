@@ -11,16 +11,16 @@ const SelectMenu = ({ children, navigationSlot, actionSlot }: SelectMenuProps) =
   useClickOutside(selectRef, () => setShowMenu(false));
 
   return (
-    <div className="relative" ref={selectRef}>
+    <div className="relative text-xl min-w-50" ref={selectRef}>
       <button
-        className={cn('flex items-center justify-between gap-4 rounded-2xl px-3 py-3.5 text-xl shadow-md')}
+        className={cn('flex w-full items-center justify-between gap-4 rounded-3xl px-3 py-3.5 shadow-md')}
         onClick={() => setShowMenu((prev) => !prev)}
       >
         {children}
         <BottomArrow className={cn('h-7 w-7 transition-transform duration-200', { 'rotate-180': showMenu })} />
       </button>
       <Dropdown className="top-auto w-full" isOpen={showMenu}>
-        <ul>{navigationSlot}</ul>
+        <ul className='flex flex-col gap-2'>{navigationSlot}</ul>
         {actionSlot}
       </Dropdown>
     </div>

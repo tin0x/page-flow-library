@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 const UserSelectWidget = () => {
   const navigation = selectNavigation.map(({ path, name }) => (
     <li key={path}>
-      <Link key={path} to={path}>
+      <Link className='block' key={path} to={path}>
         {name}
       </Link>
     </li>
