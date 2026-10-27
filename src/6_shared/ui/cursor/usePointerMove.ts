@@ -9,16 +9,16 @@ const usePointerMove = (ref: React.RefObject<HTMLDivElement | null>) => {
     let x = 0;
     let y = 0;
 
-    const handlePointerMove = (event: PointerEvent) => {
+    const handlePointerMove = (event: MouseEvent) => {
       x = event.clientX;
       y = event.clientY;
 
       cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
     };
 
-    document.addEventListener('pointermove', handlePointerMove);
+    document.addEventListener('mousemove', handlePointerMove);
 
-    return () => document.removeEventListener('pointermove', handlePointerMove);
+    return () => document.removeEventListener('mousemove', handlePointerMove);
   }, [ref]);
 };
 
