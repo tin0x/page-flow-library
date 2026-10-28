@@ -5,6 +5,7 @@ import ProtectedOnlyPublic from '@app/routes/ProtectedOnlyPublic';
 import HomePage from '@pages/home-page/HomePage';
 import LoginPage from '@pages/login-page/LoginPage';
 import RegisterPage from '@pages/register-page/RegisterPage';
+import SearchResultPage from '@pages/search-result-page/ui/SearchResultPage';
 import { createBrowserRouter } from 'react-router-dom';
 
 const router = createBrowserRouter([
@@ -15,6 +16,10 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <HomePage />,
+      },
+      {
+        path: 'search-result',
+        element: <SearchResultPage />,
       },
     ],
   },

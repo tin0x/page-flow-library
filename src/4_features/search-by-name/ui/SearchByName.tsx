@@ -10,7 +10,7 @@ const SearchByName = () => {
 				className='min-w-137.5'
         value={value}
         onChange={handleInput}
-        placeholder="Search"
+        placeholder="Enter the book title and press the Enter key"
         isSearch
       />
     </form>
