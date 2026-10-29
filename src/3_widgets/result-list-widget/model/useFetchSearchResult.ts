@@ -14,7 +14,7 @@ const useFetchSearchResult = () => {
   );
 
   return {
-    totalCount: data?.totalCount,
+    totalCount: data?.totalCount ?? 0,
     books: data?.books ?? [],
     isEmpty: data?.books?.length === 0,
     isLoading,

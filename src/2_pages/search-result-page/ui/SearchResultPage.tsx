@@ -1,3 +1,4 @@
+
 import ResultListWidget from '@widgets/result-list-widget/ui/ResultListWidget';
 
 const SearchResultPage = () => {

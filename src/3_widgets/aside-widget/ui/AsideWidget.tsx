@@ -6,7 +6,7 @@ import { NavLink } from 'react-router-dom';
 
 const AsideWidget = ({ className }: AsideWidgetProps) => {
   return (
-    <div className={cn(className, 'flex h-full flex-col justify-between px-16.5 py-9.5')}>
+    <div className={cn(className, 'sticky top-0 left-0 flex h-dvh flex-col justify-between px-16.5 py-9.5')}>
       <div className="flex flex-col gap-25">
         <Logo path="/" />
         <nav>
@@ -47,7 +47,7 @@ const AsideWidget = ({ className }: AsideWidgetProps) => {
             <NavLink
               className={({ isActive }) =>
                 cn(
-                  'text-secondary block hover:text-primary focus-visible:text-primary py-3.5 transition-colors outline-none',
+                  'text-secondary hover:text-primary focus-visible:text-primary block py-3.5 transition-colors outline-none',
                   {
                     'text-primary': isActive,
                   },

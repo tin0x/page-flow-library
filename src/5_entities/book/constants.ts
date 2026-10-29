@@ -1,9 +1,9 @@
 export const allowedCategories = [
-  'Fantasy',
+  'Fiction',
+  'Fantasy fiction',
   'Science Fiction',
   'Science fiction & fantasy',
   'Mystery',
   'Romance',
   "Children's stories",
-  'Fiction',
 ];

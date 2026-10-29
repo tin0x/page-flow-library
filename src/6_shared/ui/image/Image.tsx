@@ -24,10 +24,10 @@ const Image = ({ type, src, className, ...rest }: ImageProps) => {
     setIsError(false);
   }
 
-  const currentImage = isError ? stubs[type] : src;
+  const currentImage = isError || !src ? stubs[type] : src;
 
   return (
-    <div className={cn('relative', className)}>
+    <div className={cn('relative shrink-0 overflow-hidden', className)}>
       {isLoading && (
         <div className="absolute z-10 h-full w-full">
           <Skeleton

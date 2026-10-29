@@ -1,16 +1,20 @@
 import { BookRow } from '@entities/book';
+import usePagination from '@shared/lib/hooks/routes/usePagination';
+import Pagination from '@shared/ui/pagination/Pagination';
 import TableHeader from '@shared/ui/table-header/TableHeader';
 import useFetchSearchResult from '@widgets/result-list-widget/model/useFetchSearchResult';
 
 const ResultListWidget = () => {
-  const { books, isLoading, isEmpty, isFetching, isError } = useFetchSearchResult();
+  const { totalCount, books, isLoading, isEmpty, isFetching, isError } = useFetchSearchResult();
+  const { currentPage, pages, isFirstPage, isLastPage, handleTargetPage, handlePrevPage, handleNextPage } =
+    usePagination({ totalCount });
 
   if (isLoading || isFetching) {
     return <p>Loading...</p>;
   }
 
   if (isEmpty) {
-    return <p>Empty</p>
+    return <p>Empty</p>;
   }
 
   if (isError) {
@@ -18,8 +22,9 @@ const ResultListWidget = () => {
   }
 
   return (
-    <section>
-      <div className="flex flex-col gap-5">
+    <section className="flex flex-col gap-10">
+      <h1 className="text-3xl">{`Search Result: ${totalCount}`}</h1>
+      <div className="flex flex-col gap-8">
         <TableHeader />
         <ul>
           {books.map((book) => (
@@ -36,6 +41,15 @@ const ResultListWidget = () => {
             </li>
           ))}
         </ul>
+        <Pagination
+          currentPage={currentPage}
+          pages={pages}
+          isFirstPage={isFirstPage}
+          isLastPage={isLastPage}
+          handleTargetPage={handleTargetPage}
+          handlePrevPage={handlePrevPage}
+          handleNextPage={handleNextPage}
+        />
       </div>
     </section>
   );

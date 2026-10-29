@@ -5,7 +5,7 @@ import Image from '@shared/ui/image/Image';
 const BookItem = ({ className, cover, title, author, year, rating }: BookItemProps) => {
   return (
     <div className={cn('flex items-center gap-12.5', className)}>
-      <Image className="h-25 w-18.75 rounded-md" type="product" src={cover} alt={`${title}-${author}-${year}`} />
+      <Image className="h-35 w-25 rounded-md" type="product" src={cover} alt={`${title}-${author}-${year}`} />
       <div className="flex flex-col gap-5">
         <p className="text-xl">{title}</p>
         <span className="text-base">{`${author}, ${year}`}</span>

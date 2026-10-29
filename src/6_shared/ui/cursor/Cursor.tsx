@@ -1,4 +1,4 @@
-import usePointerMove from '@shared/ui/cursor/usePointerMove';
+import usePointerMove from '@shared/lib/hooks/ui/usePointerMove';
 import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 
