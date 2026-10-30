@@ -1,6 +1,7 @@
 import AuthLayout from '@app/layouts/AuthLayout';
 import Layout from '@app/layouts/Layout';
 import ProtectedOnlyPublic from '@app/routes/ProtectedOnlyPublic';
+import ErrorPage from '@pages/error-page/ui/ErrorPage';
 // import ProtectedRoute from '@app/routes/ProtectedRoute';
 import HomePage from '@pages/home-page/HomePage';
 import LoginPage from '@pages/login-page/LoginPage';
@@ -11,6 +12,7 @@ import { createBrowserRouter } from 'react-router-dom';
 const router = createBrowserRouter([
   {
     element: <Layout />,
+    errorElement: <ErrorPage />,
     path: '/',
     children: [
       {
@@ -25,6 +27,7 @@ const router = createBrowserRouter([
   },
   {
     element: <AuthLayout />,
+    errorElement: <ErrorPage />,
     path: '/',
     children: [
       {

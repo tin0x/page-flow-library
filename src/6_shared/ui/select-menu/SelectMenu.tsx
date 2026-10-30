@@ -19,7 +19,7 @@ const SelectMenu = ({ children, navigationSlot, actionSlot }: SelectMenuProps) =
         {children}
         <BottomArrow className={cn('h-7 w-7 transition-transform duration-200', { 'rotate-180': showMenu })} />
       </button>
-      <Dropdown className="top-auto w-full" isOpen={showMenu}>
+      <Dropdown className="top-20 w-full" isOpen={showMenu}>
         <ul className='flex flex-col gap-2'>{navigationSlot}</ul>
         {actionSlot}
       </Dropdown>
