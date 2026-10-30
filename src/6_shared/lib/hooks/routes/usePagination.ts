@@ -52,7 +52,17 @@ const usePagination = ({ totalCount, limit = 10, siblingsCount = 2, maxPages = 1
     });
   };
 
-  return { currentPage, pages, isFirstPage, isLastPage, handleTargetPage, handlePrevPage, handleNextPage };
+  return {
+    currentPage,
+    pages,
+    totalPages,
+    endPage,
+    isFirstPage,
+    isLastPage,
+    handleTargetPage,
+    handlePrevPage,
+    handleNextPage,
+  };
 };
 
 export default usePagination;

@@ -6,8 +6,18 @@ import useFetchSearchResult from '@widgets/result-list-widget/model/useFetchSear
 
 const ResultListWidget = () => {
   const { totalCount, books, isLoading, isEmpty, isFetching, isError } = useFetchSearchResult();
-  const { currentPage, pages, isFirstPage, isLastPage, handleTargetPage, handlePrevPage, handleNextPage } =
-    usePagination({ totalCount });
+  const {
+    currentPage,
+    pages,
+    totalPages,
+    siblingsCount,
+    endPage,
+    isFirstPage,
+    isLastPage,
+    handleTargetPage,
+    handlePrevPage,
+    handleNextPage,
+  } = usePagination({ totalCount });
 
   if (isLoading || isFetching) {
     return <p>Loading...</p>;
@@ -46,6 +56,9 @@ const ResultListWidget = () => {
           pages={pages}
           isFirstPage={isFirstPage}
           isLastPage={isLastPage}
+          totalPages={totalPages}
+          endPage={endPage}
+          siblingsCount={siblingsCount}
           handleTargetPage={handleTargetPage}
           handlePrevPage={handlePrevPage}
           handleNextPage={handleNextPage}
