@@ -1,6 +1,7 @@
 import { BookRow } from '@entities/book';
 import usePagination from '@shared/lib/hooks/routes/usePagination';
 import Pagination from '@shared/ui/pagination/Pagination';
+import ResultListSkeleton from '@shared/ui/skeletons/result-list-skeleton/ResultListSkeleton';
 import TableHeader from '@shared/ui/table-header/TableHeader';
 import useFetchSearchResult from '@widgets/result-list-widget/model/useFetchSearchResult';
 
@@ -10,7 +11,6 @@ const ResultListWidget = () => {
     currentPage,
     pages,
     totalPages,
-    siblingsCount,
     endPage,
     isFirstPage,
     isLastPage,
@@ -20,7 +20,7 @@ const ResultListWidget = () => {
   } = usePagination({ totalCount });
 
   if (isLoading || isFetching) {
-    return <p>Loading...</p>;
+    return <ResultListSkeleton />;
   }
 
   if (isEmpty) {
@@ -58,7 +58,6 @@ const ResultListWidget = () => {
           isLastPage={isLastPage}
           totalPages={totalPages}
           endPage={endPage}
-          siblingsCount={siblingsCount}
           handleTargetPage={handleTargetPage}
           handlePrevPage={handlePrevPage}
           handleNextPage={handleNextPage}
