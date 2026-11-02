@@ -11,4 +11,5 @@ export type QueryPlaceholderProps = {
   type: 'serverError' | 'emptyData' | 'invalidPath';
   customMessage?: string;
   customButtonText?: string;
+  onClick?: () => void;
 };
