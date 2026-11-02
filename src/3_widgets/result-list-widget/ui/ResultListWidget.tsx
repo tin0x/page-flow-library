@@ -1,6 +1,7 @@
 import { BookRow } from '@entities/book';
 import usePagination from '@shared/lib/hooks/routes/usePagination';
 import Pagination from '@shared/ui/pagination/Pagination';
+import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
 import ResultListSkeleton from '@shared/ui/skeletons/result-list-skeleton/ResultListSkeleton';
 import TableHeader from '@shared/ui/table-header/TableHeader';
 import useFetchSearchResult from '@widgets/result-list-widget/model/useFetchSearchResult';
@@ -24,11 +25,11 @@ const ResultListWidget = () => {
   }
 
   if (isEmpty) {
-    return <p>Empty</p>;
+    return <QueryPlaceholder type="emptyData" />;
   }
 
   if (isError) {
-    return <p>Error</p>;
+    return <QueryPlaceholder type="serverError" />;
   }
 
   return (

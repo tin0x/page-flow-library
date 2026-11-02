@@ -8,13 +8,13 @@ const QueryPlaceholder = ({ type, customMessage, customButtonText }: QueryPlaceh
   const buttonText = type !== 'emptyData' ? (customButtonText ?? placeholderVariants[type]?.buttonText) : null;
 
   return (
-    <div className="flex items-center justify-center gap-20">
-      <Icon className="h-10 w-10" />
-      <div>
+    <div className="flex flex-col h-full items-center justify-center gap-20">
+      <Icon className="h-40 w-40" />
+      <div className="text-xl">
         <p>{message}</p>
       </div>
       {buttonText && (
-        <Button type="button" variant="primary">
+        <Button className="w-1/2" type="button" variant="primary">
           {buttonText}
         </Button>
       )}

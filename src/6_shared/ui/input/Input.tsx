@@ -6,9 +6,11 @@ import type { InputProps } from '@shared/ui/input/types';
 import { forwardRef, useState } from 'react';
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, classNameInput, handleForButton, isSearch, isPassword, ...rest }, ref) => {
+  ({ className, classNameInput, value, handleForButton, isSearch, isPassword, ...rest }, ref) => {
     const [showPassword, setShowPassword] = useState(false);
     const type = isPassword ? 'password' : 'text';
+
+    const isInvalid = value.length > 0 && value.length < 3;
 
     return (
       <div className={cn('relative w-full', className)}>
@@ -16,14 +18,20 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           className={cn(
             'border-secondary outline-accent text-primary w-full rounded-3xl border-0 p-4 pr-14 shadow-md focus:outline-2',
             classNameInput,
+            {
+              'outline-red-600': isInvalid,
+              'text-red-600': isInvalid,
+            },
           )}
           type={showPassword ? 'text' : type}
           ref={ref}
+          value={value}
           {...rest}
         />
         {isSearch && (
           <button
-            className="text-accent absolute top-1/2 right-5 -translate-y-1/2 cursor-pointer"
+            className="text-accent absolute top-1/2 right-5 -translate-y-1/2 cursor-pointer disabled:opacity-50"
+            disabled={!value.length || value.length < 3}
             type="submit"
             onClick={handleForButton}
           >

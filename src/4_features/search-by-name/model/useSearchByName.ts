@@ -21,10 +21,12 @@ const useSearchByName = () => {
 
     const query = value.trim().toLocaleLowerCase();
 
-    if (!query) return;
+    if (!query || query.length < 3) return;
 
     const params = new URLSearchParams();
     params.set('q', query);
+
+    setValue('');
 
     navigate(`/search-result?${params}&page=1&limit=10`);
   };
