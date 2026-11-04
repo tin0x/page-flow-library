@@ -1,6 +1,7 @@
 import AuthLayout from '@app/layouts/AuthLayout';
 import Layout from '@app/layouts/Layout';
 import ProtectedOnlyPublic from '@app/routes/ProtectedOnlyPublic';
+import BookPage from '@pages/book-page/ui/BookPage';
 import ErrorPage from '@pages/error-page/ui/ErrorPage';
 // import ProtectedRoute from '@app/routes/ProtectedRoute';
 import HomePage from '@pages/home-page/HomePage';
@@ -22,6 +23,10 @@ const router = createBrowserRouter([
       {
         path: 'search-result',
         element: <SearchResultPage />,
+      },
+      {
+        path: 'book',
+        element: <BookPage />,
       },
     ],
   },

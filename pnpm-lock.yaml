@@ -96,6 +96,9 @@ importers:
       sharp:
         specifier: ^0.35.4
         version: 0.35.4(@types/node@24.13.3)
+      supabase:
+        specifier: 3.0.0-next.27
+        version: 3.0.0-next.27
       svgo:
         specifier: ^4.1.0
         version: 4.1.0
@@ -195,6 +198,12 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@ecies/ciphers@0.2.6':
+    resolution: {integrity: sha512-patgsRPKGkhhoBjETV4XxD0En4ui5fbX0hzayqI3M8tvNMGUoUvmyYAIWwlxBc1KX5cturfqByYdj5bYGRpN9g==}
+    engines: {bun: '>=1', deno: '>=2.7.10', node: '>=16'}
+    peerDependencies:
+      '@noble/ciphers': ^1.0.0
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -523,6 +532,18 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
+  '@noble/ciphers@1.3.0':
+    resolution: {integrity: sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==}
+    engines: {node: ^14.21.3 || >=16}
+
+  '@noble/curves@1.9.7':
+    resolution: {integrity: sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw==}
+    engines: {node: ^14.21.3 || >=16}
+
+  '@noble/hashes@1.8.0':
+    resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
+    engines: {node: ^14.21.3 || >=16}
+
   '@oxc-project/types@0.148.0':
     resolution: {integrity: sha512-Nm4s/jB+4FpFsPhWGEC4h7rzksesmtnMXomo6rCMcg/b8zLQuOziRgkCS1fxDCXOlJB/6Q8oABOZ/OP6RIPj9A==}
 
@@ -671,6 +692,50 @@ packages:
   '@supabase/auth-js@2.116.0':
     resolution: {integrity: sha512-Cmosty12gyKGK9N3bQb+lMmuAFev5nmUzaR1AsmZHqKOAGzqX1VQzmp49CNPwOx/pw0H9Qqk4rs9yhwTlKpfDg==}
     engines: {node: '>=22.0.0'}
+
+  '@supabase/cli-darwin-arm64@3.0.0-next.27':
+    resolution: {integrity: sha512-ibunngfg0uDeBP2cAYdu7Vqbck+eZFQz59OK3PFqPauStU7J8kQm0uybNcLm/KCu2/NxzBqQdIZ/vJw6Xrh56g==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@supabase/cli-darwin-x64@3.0.0-next.27':
+    resolution: {integrity: sha512-fCakT1huUDcWypzBPzNp4LjdexFrBoadIW7ZLyiEhBjHtBQQIHltR9PNDjId/YDgq/v8497wb4Gd/pMLxiU0Yg==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@supabase/cli-linux-arm64-musl@3.0.0-next.27':
+    resolution: {integrity: sha512-Kf0EAA8TvcOX2uRshv+1bvDoD/+sTtYGtgsxcqaFDEcwazfyTPkJIgY89jJhYzA5cGRx2fn3tRaGinhy1xhtdw==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@supabase/cli-linux-arm64@3.0.0-next.27':
+    resolution: {integrity: sha512-BjYhLSTEpP2PEyi2X/UWXHaskCiJ5WYVMAWAduf2uJd5ZIglWoatS8jtX57c3Z3rfsqIs+MQzfdFtkJPDqwtsg==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@supabase/cli-linux-x64-musl@3.0.0-next.27':
+    resolution: {integrity: sha512-BVJmB1oOFJdwZl4g9KDyzQKIIhUpBFLrqJBso6T3IVk2/Wzk336v0cakjMmqHDqV5CeCmpqNTOoxanxea+S3Gg==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@supabase/cli-linux-x64@3.0.0-next.27':
+    resolution: {integrity: sha512-6g11rHxEQRA2+HvaV/4/k4UEF4lYGY9rq/3RaDbu+ydrbNXfiyd8Rm7dFdvWKLVm4QoS3Knam267iiTKQIxTRQ==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@supabase/cli-windows-arm64@3.0.0-next.27':
+    resolution: {integrity: sha512-1OaFdcrnSEHa8K8oN1fkjWpDz8wIAmrVDkZgxZrdsumCZfy5vujYgMJK4Otv3+ZCnQChOnIN+xIGsxrL+IElnA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@supabase/cli-windows-x64@3.0.0-next.27':
+    resolution: {integrity: sha512-Jv+rDhLvwdvm1V6l7RroPRIodlEGZjcuJPnlR3RLDc4gwWjxgELegC4X1WPWEBjAa9Rr2FibcBzcNPRU/DSa7g==}
+    cpu: [x64]
+    os: [win32]
 
   '@supabase/functions-js@2.116.0':
     resolution: {integrity: sha512-E+VOc2QDcni/fySqkBFiZhnoB3SGydEdZgFI6/dEAGAHx6yEhB46TN9qb2wXs+E+RSzOBV0R6dasiSlw4xlZAA==}
@@ -1140,6 +1205,10 @@ packages:
   dot-case@3.0.4:
     resolution: {integrity: sha512-Kv5nKlh6yRrdrGvxeJ2e5y2eRUpkUosIW4A2AS38zwSz27zu7ufDwQPi5Jhs3XAlGNetl3bmnGhQsMtkKJnj3w==}
 
+  eciesjs@0.5.0:
+    resolution: {integrity: sha512-s0J9SEVYAEPg7J63GFMApLYzPH9VNIQIyC6s15JpnqVc0TqcKWdbgFlnAweEBRyMmko2dcs2sfC83Hj4J43tuA==}
+    engines: {bun: '>=1', deno: '>=2.7.10', node: '>=16'}
+
   electron-to-chromium@1.5.423:
     resolution: {integrity: sha512-rRZfTSY8ptHYMQxa+uIycJMFKmY1T0GIApNMXJYGehguTZa56TEEl19pKPCoBqk5Gpf7QizZn/jt7xur+DYxag==}
 
@@ -1339,6 +1408,9 @@ packages:
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
+
+  jose@6.2.15:
+    resolution: {integrity: sha512-qdF6ewcZARtef63fJ9AKKZPgxw+t7USH6HLXYcD4CrdmSvDp79rpJSPFEKc90QBeGS63u1KQtN2MZQHC0yDIzA==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -1808,6 +1880,10 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
+  supabase@3.0.0-next.27:
+    resolution: {integrity: sha512-RCeBBS7H6x86anowGQYnalz4K3Z3x7prVPcyNRLalMNaEltHv/JLbpKMldOVrk3tV/9FWw904Ha4LdCPti54zA==}
+    hasBin: true
+
   supports-color@5.5.0:
     resolution: {integrity: sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==}
     engines: {node: '>=4'}
@@ -2131,6 +2207,10 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
+  '@ecies/ciphers@0.2.6(@noble/ciphers@1.3.0)':
+    dependencies:
+      '@noble/ciphers': 1.3.0
+
   '@emnapi/runtime@1.11.3':
     dependencies:
       tslib: 2.8.1
@@ -2327,6 +2407,14 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
+  '@noble/ciphers@1.3.0': {}
+
+  '@noble/curves@1.9.7':
+    dependencies:
+      '@noble/hashes': 1.8.0
+
+  '@noble/hashes@1.8.0': {}
+
   '@oxc-project/types@0.148.0': {}
 
   '@reduxjs/toolkit@2.12.0(react-redux@9.3.0(@types/react@19.2.18)(react@19.2.8)(redux@5.0.1))(react@19.2.8)':
@@ -2409,6 +2497,30 @@ snapshots:
   '@supabase/auth-js@2.116.0':
     dependencies:
       tslib: 2.8.1
+
+  '@supabase/cli-darwin-arm64@3.0.0-next.27':
+    optional: true
+
+  '@supabase/cli-darwin-x64@3.0.0-next.27':
+    optional: true
+
+  '@supabase/cli-linux-arm64-musl@3.0.0-next.27':
+    optional: true
+
+  '@supabase/cli-linux-arm64@3.0.0-next.27':
+    optional: true
+
+  '@supabase/cli-linux-x64-musl@3.0.0-next.27':
+    optional: true
+
+  '@supabase/cli-linux-x64@3.0.0-next.27':
+    optional: true
+
+  '@supabase/cli-windows-arm64@3.0.0-next.27':
+    optional: true
+
+  '@supabase/cli-windows-x64@3.0.0-next.27':
+    optional: true
 
   '@supabase/functions-js@2.116.0':
     dependencies:
@@ -2873,6 +2985,13 @@ snapshots:
       no-case: 3.0.4
       tslib: 2.8.1
 
+  eciesjs@0.5.0:
+    dependencies:
+      '@ecies/ciphers': 0.2.6(@noble/ciphers@1.3.0)
+      '@noble/ciphers': 1.3.0
+      '@noble/curves': 1.9.7
+      '@noble/hashes': 1.8.0
+
   electron-to-chromium@1.5.423: {}
 
   enhanced-resolve@5.24.5:
@@ -3064,6 +3183,8 @@ snapshots:
   isexe@2.0.0: {}
 
   jiti@2.7.0: {}
+
+  jose@6.2.15: {}
 
   js-tokens@4.0.0: {}
 
@@ -3423,6 +3544,20 @@ snapshots:
   source-map-js@1.2.1: {}
 
   std-env@4.3.0: {}
+
+  supabase@3.0.0-next.27:
+    dependencies:
+      eciesjs: 0.5.0
+      jose: 6.2.15
+    optionalDependencies:
+      '@supabase/cli-darwin-arm64': 3.0.0-next.27
+      '@supabase/cli-darwin-x64': 3.0.0-next.27
+      '@supabase/cli-linux-arm64': 3.0.0-next.27
+      '@supabase/cli-linux-arm64-musl': 3.0.0-next.27
+      '@supabase/cli-linux-x64': 3.0.0-next.27
+      '@supabase/cli-linux-x64-musl': 3.0.0-next.27
+      '@supabase/cli-windows-arm64': 3.0.0-next.27
+      '@supabase/cli-windows-x64': 3.0.0-next.27
 
   supports-color@5.5.0:
     dependencies:

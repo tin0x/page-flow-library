@@ -5,6 +5,7 @@ import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
 import ResultListSkeleton from '@shared/ui/skeletons/result-list-skeleton/ResultListSkeleton';
 import TableHeader from '@shared/ui/table-header/TableHeader';
 import useFetchSearchResult from '@widgets/result-list-widget/model/useFetchSearchResult';
+import { Link } from 'react-router-dom'
 
 const ResultListWidget = () => {
   const { totalCount, books, isLoading, isEmpty, isFetching, isError } = useFetchSearchResult();
@@ -40,7 +41,8 @@ const ResultListWidget = () => {
         <ul>
           {books.map((book) => (
             <li key={book.id}>
-              <BookRow
+              <Link to={`/book?bookKey=${book.id}&authorKey=${book.authorKey}`}>
+               <BookRow
                 cover={book.cover}
                 title={book.title}
                 author={book.author}
@@ -49,6 +51,8 @@ const ResultListWidget = () => {
                 category={book.category}
                 actionSlot={'stub'}
               />
+              </Link>
+             
             </li>
           ))}
         </ul>

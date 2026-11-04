@@ -1,11 +1,11 @@
 import type { PathToImageProps } from '@entities/book/types';
 
-export const pathToImage = ({ id, type, size = 'medium' }: PathToImageProps) => {
+export const pathToImage = ({ id, type, entity, size = 'medium' }: PathToImageProps) => {
   const currentSize = size === 'medium' ? 'M' : 'L';
 
-  if (type === 'author') {
-    return `https://covers.openlibrary.org/a/olid/${id}-${currentSize}.jpg`;
+  if (entity === 'author') {
+    return `https://covers.openlibrary.org/a/${type}/${id}-${currentSize}.jpg`;
   }
 
-  return `https://covers.openlibrary.org/b/id/${id}-${currentSize}.jpg`;
+  return `https://covers.openlibrary.org/b/${type}/${id}-${currentSize}.jpg`;
 };

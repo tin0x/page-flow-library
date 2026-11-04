@@ -3,7 +3,6 @@ import ProductStub from '@shared/assets/images/product-stub.webp';
 import cn from '@shared/lib/utils/cn';
 import type { ImageProps } from '@shared/ui/image/types';
 import { useState } from 'react';
-import Skeleton from 'react-loading-skeleton';
 
 const stubs: Record<ImageProps['type'], string> = {
   avatar: AvatarStub,
@@ -29,18 +28,13 @@ const Image = ({ type, src, className, ...rest }: ImageProps) => {
   return (
     <div className={cn('relative shrink-0 overflow-hidden', className)}>
       {isLoading && (
-        <div className="absolute z-10 h-full w-full">
-          <Skeleton
-            width="100%"
-            height="100%"
-            baseColor="var(--skeleton-base-color)"
-            highlightColor="var(--skeleton-highlight-color)"
-          />
-        </div>
+        <div className="absolute inset-0 z-10 animate-pulse rounded-[inherit] bg-(--skeleton-base-color)" />
       )}
 
       <img
-        className="h-full w-full object-cover"
+        className={cn('block h-full w-full object-cover', {
+          invisible: isLoading,
+        })}
         src={currentImage}
         {...rest}
         onLoad={() => setIsLoading(false)}

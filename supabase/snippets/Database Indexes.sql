@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX shelf_books_user_book_unique ON public."shelf-books" USING btree (user_id, book_id)
