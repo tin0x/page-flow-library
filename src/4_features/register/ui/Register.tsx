@@ -10,25 +10,26 @@ const Register = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isValid },
   } = useForm<RegisterForm>({ mode: 'onSubmit', reValidateMode: 'onChange', resolver: zodResolver(RegisterSchema) });
 
-  const { onSubmit } = useRegister();
+  const { onSubmit, isLoading } = useRegister({ setError });
 
   return (
     <form className="w-full" onSubmit={handleSubmit(onSubmit)}>
       <fieldset className="flex flex-col gap-4">
-        <div className="flex flex-col gap-2 font-bold min-h-30">
+        <div className="flex min-h-30 flex-col gap-2 font-bold">
           <label htmlFor="name">Full Name</label>
-          <Input placeholder="Enter your full name" autoComplete="name" id="name" {...register('name')} />
-          {errors.name?.message && <small className={cn('text-accent font-bold')}>{errors.name.message}</small>}
+          <Input placeholder="Enter your full name" autoComplete="name" id="name" {...register('fullName')} />
+          {errors.fullName?.message && <small className={cn('text-accent font-bold')}>{errors.fullName.message}</small>}
         </div>
-        <div className="flex flex-col gap-2 font-bold min-h-30">
+        <div className="flex min-h-30 flex-col gap-2 font-bold">
           <label htmlFor="email">Email</label>
           <Input placeholder="Enter your email" autoComplete="email" id="email" {...register('email')} />
           {errors.email?.message && <small className={cn('text-accent font-bold')}>{errors.email.message}</small>}
         </div>
-        <div className="flex flex-col gap-2 font-bold min-h-30">
+        <div className="flex min-h-30 flex-col gap-2 font-bold">
           <label htmlFor="new-password">Password</label>
           <Input
             type="password"
@@ -41,7 +42,7 @@ const Register = () => {
             <small className={cn('text-accent font-bold')}>{errors.newPassword.message}</small>
           )}
         </div>
-        <div className="flex flex-col gap-2 font-bold min-h-30">
+        <div className="flex min-h-30 flex-col gap-2 font-bold">
           <label htmlFor="confirmPassword">Confirm Password</label>
           <Input
             type="password"
@@ -54,7 +55,7 @@ const Register = () => {
             <small className={cn('text-accent font-bold')}>{errors.confirmPassword.message}</small>
           )}
         </div>
-        <Button variant="primary" type="submit" disabled={!isValid}>
+        <Button variant="primary" type="submit" disabled={!isValid || isLoading}>
           Register
         </Button>
       </fieldset>

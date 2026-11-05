@@ -5,7 +5,7 @@ const ProtectedOnlyPublic = () => {
   const { isAuth } = useAuth();
 
   if (isAuth) {
-    return <Navigate to="/home" />;
+    return <Navigate to="/" />;
   }
 
   return <Outlet />;

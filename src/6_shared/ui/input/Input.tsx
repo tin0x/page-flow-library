@@ -10,7 +10,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const [showPassword, setShowPassword] = useState(false);
     const type = isPassword ? 'password' : 'text';
 
-    const isInvalid = value.length > 0 && value.length < 3;
+    const isInvalid = value && value?.length > 0 && value?.length < 3;
 
     return (
       <div className={cn('relative w-full', className)}>
@@ -31,7 +31,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {isSearch && (
           <button
             className="text-accent absolute top-1/2 right-5 -translate-y-1/2 cursor-pointer disabled:opacity-50"
-            disabled={!value.length || value.length < 3}
+            disabled={!value || value.length < 3}
             type="submit"
             onClick={handleForButton}
           >

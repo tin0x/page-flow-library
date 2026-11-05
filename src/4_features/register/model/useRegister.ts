@@ -1,11 +1,24 @@
+import { useRegisterMutation } from '@features/register/api/authApi';
 import type { RegisterForm } from '@features/register/schemas/RegisterSchema';
+import type { AppError } from '@shared/api/supabase/createAppError';
+import type { UseFormSetError } from 'react-hook-form';
 
-const useRegister = () => {
-  const onSubmit = ({ name, email, newPassword }: RegisterForm) => {
-    console.log(name, email, newPassword);
+const useRegister = ({ setError }: { setError: UseFormSetError<RegisterForm> }) => {
+  const [register, { isLoading }] = useRegisterMutation();
+
+  const onSubmit = async ({ fullName, email, confirmPassword }: RegisterForm) => {
+    try {
+      await register({ email, password: confirmPassword, fullName });
+    } catch (err) {
+      const apiError = err as AppError;
+      setError('root.serverError', {
+        type: 'server',
+        message: apiError.message,
+      });
+    }
   };
 
-  return { onSubmit };
+  return { onSubmit, isLoading };
 };
 
 export default useRegister;

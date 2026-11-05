@@ -9,9 +9,9 @@ export const CurrentBookSchema = z.object({
         value: z.string().nullable(),
       }),
     ])
-    .nullable(),
+    .nullish(),
 
-  covers: z.array(z.number()),
+  covers: z.array(z.number()).nullish(),
   created: z.object({
     value: z.string().nullable(),
   }),
