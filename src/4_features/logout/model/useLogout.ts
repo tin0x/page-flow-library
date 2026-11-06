@@ -7,7 +7,6 @@ const useLogout = () => {
   const handleLogout = async () => {
     try {
       await logout().unwrap();
-      console.log('You have signed out of your account');
     } catch (err) {
       const appError = err as AppError;
       console.log(appError.message);

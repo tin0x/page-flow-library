@@ -9,14 +9,24 @@ import { useForm } from 'react-hook-form';
 const Login = () => {
   const {
     register,
+    setError,
     handleSubmit,
+    clearErrors,
     formState: { errors, isValid },
   } = useForm<LoginForm>({ mode: 'onSubmit', reValidateMode: 'onChange', resolver: zodResolver(LoginSchema) });
 
-  const { onSubmit } = useLogin();
+  const { onSubmit, isLoading } = useLogin({ setError });
 
   return (
-    <form className="w-full" onSubmit={handleSubmit(onSubmit)}>
+    <form
+      className="w-full"
+      onSubmit={handleSubmit(onSubmit)}
+      onChange={() => {
+        if (errors.root) {
+          clearErrors('root');
+        }
+      }}
+    >
       <fieldset className="flex flex-col gap-4">
         <div className="flex min-h-30 flex-col gap-2 font-bold">
           <label htmlFor="email">Email</label>
@@ -34,7 +44,12 @@ const Login = () => {
           />
           {errors.password?.message && <small className={cn('text-accent font-bold')}>{errors.password.message}</small>}
         </div>
-        <Button variant="primary" type="submit" disabled={!isValid}>
+        <div className="h-5">
+          {errors?.root?.serverError?.message && (
+            <small className={cn('text-accent font-bold')}>{errors?.root?.serverError?.message}</small>
+          )}
+        </div>
+        <Button variant="primary" type="submit" disabled={!isValid || isLoading}>
           Login
         </Button>
       </fieldset>

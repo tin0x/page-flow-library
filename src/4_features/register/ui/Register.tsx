@@ -11,13 +11,22 @@ const Register = () => {
     register,
     handleSubmit,
     setError,
+    clearErrors,
     formState: { errors, isValid },
   } = useForm<RegisterForm>({ mode: 'onSubmit', reValidateMode: 'onChange', resolver: zodResolver(RegisterSchema) });
 
   const { onSubmit, isLoading } = useRegister({ setError });
 
   return (
-    <form className="w-full" onSubmit={handleSubmit(onSubmit)}>
+    <form
+      className="w-full"
+      onSubmit={handleSubmit(onSubmit)}
+      onChange={() => {
+        if (errors.root) {
+          clearErrors('root');
+        }
+      }}
+    >
       <fieldset className="flex flex-col gap-4">
         <div className="flex min-h-30 flex-col gap-2 font-bold">
           <label htmlFor="name">Full Name</label>
@@ -47,12 +56,16 @@ const Register = () => {
           <Input
             type="password"
             placeholder="Confirm your password"
-            autoComplete="new-password"
             id="confirmPassword"
             {...register('confirmPassword')}
           />
           {errors.confirmPassword?.message && (
             <small className={cn('text-accent font-bold')}>{errors.confirmPassword.message}</small>
+          )}
+        </div>
+        <div className="h-5">
+          {errors?.root?.serverError?.message && (
+            <small className={cn('text-accent my-2 font-bold')}>{errors?.root?.serverError?.message}</small>
           )}
         </div>
         <Button variant="primary" type="submit" disabled={!isValid || isLoading}>
