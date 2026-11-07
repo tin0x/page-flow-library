@@ -4,9 +4,9 @@ import SelectMenu from '@shared/ui/select-menu/SelectMenu';
 
 const UserSelect = ({ avatar, name, actionSlot, navigationSlot }: UserSelectProps) => {
   return (
-    <SelectMenu actionSlot={actionSlot} navigationSlot={navigationSlot}>
+    <SelectMenu className='max-w-75' actionSlot={actionSlot} navigationSlot={navigationSlot}>
       <ProfileAvatar src={avatar} />
-      <span>{name}</span>
+      <span className="text-ellipsis overflow-hidden whitespace-nowrap">{name}</span>
     </SelectMenu>
   );
 };

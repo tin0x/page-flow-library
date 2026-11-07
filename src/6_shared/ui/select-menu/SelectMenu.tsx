@@ -5,13 +5,13 @@ import Dropdown from '@shared/ui/dropdown/Dropdown';
 import type { SelectMenuProps } from '@shared/ui/select-menu/types';
 import { useRef, useState } from 'react';
 
-const SelectMenu = ({ children, navigationSlot, actionSlot }: SelectMenuProps) => {
+const SelectMenu = ({ className, children, navigationSlot, actionSlot }: SelectMenuProps) => {
   const selectRef = useRef<HTMLDivElement | null>(null);
   const [showMenu, setShowMenu] = useState(false);
   useClickOutside(selectRef, () => setShowMenu(false));
 
   return (
-    <div className="relative text-xl min-w-50" ref={selectRef}>
+    <div className={cn('relative min-w-50 text-xl', className)} ref={selectRef}>
       <button
         className={cn('flex w-full items-center justify-between gap-4 rounded-3xl px-3 py-3.5 shadow-md')}
         onClick={() => setShowMenu((prev) => !prev)}
@@ -20,7 +20,7 @@ const SelectMenu = ({ children, navigationSlot, actionSlot }: SelectMenuProps) =
         <BottomArrow className={cn('h-7 w-7 transition-transform duration-200', { 'rotate-180': showMenu })} />
       </button>
       <Dropdown className="top-20 w-full" isOpen={showMenu}>
-        <ul className='flex flex-col gap-2'>{navigationSlot}</ul>
+        <ul className="flex flex-col gap-2">{navigationSlot}</ul>
         {actionSlot}
       </Dropdown>
     </div>

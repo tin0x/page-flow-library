@@ -8,3 +8,13 @@ export type UserSelectProps = {
   actionSlot: React.ReactNode;
   navigationSlot: React.ReactNode;
 };
+
+export type UserPreviewDTO = {
+  full_name: string;
+  avatar_url: string | null;
+};
+
+export type UserPreview = {
+  fullName: string;
+  avatar: string;
+};
