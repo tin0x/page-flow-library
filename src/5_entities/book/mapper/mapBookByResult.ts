@@ -1,4 +1,4 @@
-import { allowedCategories } from '@entities/book/constants';
+import { allowedCategories } from '@shared/lib/constants';
 import type { BookByResultDTO } from '@entities/book/schemas/BookByResultSchema';
 import type { MappedBookByResult } from '@entities/book/types';
 import { pathToImage } from './../lib/pathToImage';
