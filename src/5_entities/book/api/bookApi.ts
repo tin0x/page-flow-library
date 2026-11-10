@@ -1,22 +1,22 @@
-import mapAuthorByBook from '@entities/book/mapper/mapAuthorByBook';
 import mapBookByResult from '@entities/book/mapper/mapBookByResult';
+import mapAuthorByBook from '@entities/book/mapper/mapCurrentAuthor';
 import mapCurrentBook from '@entities/book/mapper/mapCurrentBook';
 import { AuthorByBookSchema } from '@entities/book/schemas/AuthorByBookSchema';
 import { BookByResultSchema } from '@entities/book/schemas/BookByResultSchema';
 import { CurrentBookSchema } from '@entities/book/schemas/CurrentBookSchema';
 import type {
-  AuthorByBookResponse,
+  BookByResultResponse,
+  CurrentAuthorResponse,
   CurrentBookResponse,
-  GetAuthorByBookArgs,
+  GetCurrentAuthor,
   GetCurrentBookArgs,
   SearchBookByResultArgs,
-  SearchBookByResultResponse,
 } from '@entities/book/types';
 import openLibraryApi from '@shared/api/open-library/openLibraryApi';
 
 export const bookApi = openLibraryApi.injectEndpoints({
   endpoints: (builder) => ({
-    searchBookByResult: builder.query<SearchBookByResultResponse, SearchBookByResultArgs>({
+    searchBookByResult: builder.query<BookByResultResponse, SearchBookByResultArgs>({
       query: ({ q, page, limit }) => ({
         url: 'search.json',
         params: {
@@ -40,14 +40,14 @@ export const bookApi = openLibraryApi.injectEndpoints({
         return mapCurrentBook(response);
       },
     }),
-    getAuthorByBook: builder.query<AuthorByBookResponse, GetAuthorByBookArgs>({
+    getCurrentAuthor: builder.query<CurrentAuthorResponse, GetCurrentAuthor>({
       query: ({ key }) => `authors/${key}.json`,
-      transformResponse: (rawDate: unknown) => {
-        const response = AuthorByBookSchema.parse(rawDate);
+      transformResponse: (rawData: unknown) => {
+        const response = AuthorByBookSchema.parse(rawData);
         return mapAuthorByBook(response);
       },
     }),
   }),
 });
 
-export const { useSearchBookByResultQuery, useGetCurrentBookQuery, useGetAuthorByBookQuery } = bookApi;
+export const { useSearchBookByResultQuery, useGetCurrentBookQuery, useGetCurrentAuthorQuery } = bookApi;

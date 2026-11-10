@@ -1,8 +1,8 @@
-import type { AuthorByBookDTO } from '@entities/book/schemas/AuthorByBookSchema';
-import type { AuthorByBookMapped } from '@entities/book/types';
-import { pathToImage } from './../lib/pathToImage';
+import type { CurrentAuthorDTO } from '@entities/book/schemas/AuthorByBookSchema';
+import type { MappedCurrentAuthor } from '@entities/book/types';
+import { pathToImage } from '../lib/pathToImage';
 
-const mapAuthorByBook = (dto: AuthorByBookDTO): AuthorByBookMapped => ({
+const mapAuthorByBook = (dto: CurrentAuthorDTO): MappedCurrentAuthor => ({
   name: dto.name,
   birthDate: dto?.birth_date ?? 'unknown',
   photo: dto.photos?.[0] ? pathToImage({ id: dto.photos[0], type: 'id', entity: 'author', size: 'large' }) : '',

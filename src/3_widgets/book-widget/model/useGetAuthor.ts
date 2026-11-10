@@ -1,11 +1,11 @@
-import { useGetAuthorByBookQuery } from '@entities/book/api/bookApi';
+import { useGetCurrentAuthorQuery } from '@entities/book/api/bookApi';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useSearchParams } from 'react-router-dom';
 
 const useGetAuthor = () => {
   const [searchParams] = useSearchParams();
   const authorKey = searchParams.get('authorKey');
-  const { data, isLoading, isFetching, isError, refetch } = useGetAuthorByBookQuery(
+  const { data, isLoading, isFetching, isError, refetch } = useGetCurrentAuthorQuery(
     authorKey ? { key: authorKey } : skipToken,
   );
 

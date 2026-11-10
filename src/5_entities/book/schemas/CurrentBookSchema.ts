@@ -1,6 +1,7 @@
 import z from 'zod';
 
 export const CurrentBookSchema = z.object({
+  key: z.string(),
   title: z.string(),
   description: z
     .union([
@@ -12,9 +13,7 @@ export const CurrentBookSchema = z.object({
     .nullish(),
 
   covers: z.array(z.number()).nullish(),
-  created: z.object({
-    value: z.string().nullable(),
-  }),
+  subjects: z.array(z.string()),
 });
 
 export type CurrentBookDTO = z.infer<typeof CurrentBookSchema>;

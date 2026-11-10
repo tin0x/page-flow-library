@@ -3,29 +3,27 @@ export type BookShelfDTO = {
   is_favorite: boolean;
   created_at: string;
   books: {
-    external_book: string;
+    id: string;
+    title: string;
     description: string;
-    author_name: string;
-    cover_id: string;
-    first_publish_year: string;
-    edition_count: number;
-    subjects: string[];
-    created_at: string;
-  }[];
+    author: string;
+    cover: string;
+    subject: string;
+  };
+};
+
+export type CurrentBookInShelf = {
+  id: string;
+  title: string;
+  author: string;
+  description: string;
+  cover: string;
+  subject: string;
 };
 
 export type BookShelf = {
   status: string;
   isFavorite: boolean;
   createdAt: string;
-  book: {
-    bookId: string;
-    description: string;
-    author: string;
-    cover: string;
-    year: string;
-    editionCount: number;
-    subject: string;
-    createdAt: string;
-  };
+  book: CurrentBookInShelf;
 };

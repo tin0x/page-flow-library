@@ -15,4 +15,4 @@ export const AuthorByBookSchema = z.object({
     .nullish(),
 });
 
-export type AuthorByBookDTO = z.infer<typeof AuthorByBookSchema>;
+export type CurrentAuthorDTO = z.infer<typeof AuthorByBookSchema>;

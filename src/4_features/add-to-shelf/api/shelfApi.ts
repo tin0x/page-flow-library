@@ -6,8 +6,26 @@ import supabaseApi from '@shared/api/supabase/supabaseApi';
 const shelfApi = supabaseApi.injectEndpoints({
   endpoints: (builder) => ({
     addToShelf: builder.mutation<void, AddToShelfArgs>({
-      async queryFn({ bookId }) {
-        const { error } = await supabase.from('shelf-books').insert({ book_id: bookId });
+      async queryFn({ currentBook }) {
+        const { error: bookError } = await supabase.from('books').upsert(
+          {
+            id: currentBook.id,
+            title: currentBook.title,
+            author: currentBook.author,
+            description: currentBook.description,
+            cover: currentBook.cover,
+            subject: currentBook.subject,
+          },
+          { onConflict: 'id' },
+        );
+
+        if (bookError) {
+          return {
+            error: mapShelfError(bookError),
+          };
+        }
+
+        const { error } = await supabase.from('shelf-books').insert({ book_id: currentBook.id });
 
         if (error) {
           return {
@@ -19,7 +37,7 @@ const shelfApi = supabaseApi.injectEndpoints({
           data: undefined,
         };
       },
-      invalidatesTags:  [{ type: 'Shelf', id: 'LIST' }],
+      invalidatesTags: [{ type: 'Shelf', id: 'LIST' }],
     }),
   }),
 });

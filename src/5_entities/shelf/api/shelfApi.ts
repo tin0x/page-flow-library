@@ -12,7 +12,7 @@ const shelfApi = supabaseApi.injectEndpoints({
 					status,
 					is_favorite,
 					created_at,
-					books!book_id(*)
+					books(*)
 					`);
 
         if (error) {

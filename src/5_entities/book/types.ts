@@ -31,6 +31,15 @@ export type AboutAuthorCardProps = {
   bio: string;
 };
 
+// LIB
+
+export type PathToImageProps = {
+  id: number | string;
+  type: 'id' | 'olid';
+  entity: 'author' | 'book';
+  size?: 'medium' | 'large';
+};
+
 // API
 
 export type MappedBookByResult = {
@@ -50,41 +59,35 @@ export type SearchBookByResultArgs = {
   limit: string;
 };
 
-export type SearchBookByResultResponse = {
+export type BookByResultResponse = {
   totalCount: number;
   books: MappedBookByResult[];
 };
 
-export type CurrentBookMapped = {
+// Current Book and Author
+
+export type MappedCurrentBook = {
+  id: string;
   title: string;
   description: string;
   cover: string;
-  created: string;
+  subject: string;
 };
 
 export type GetCurrentBookArgs = {
   key: string;
 };
 
-export type CurrentBookResponse = CurrentBookMapped;
+export type CurrentBookResponse = MappedCurrentBook;
 
-export type AuthorByBookMapped = {
+export type MappedCurrentAuthor = {
   name: string;
   birthDate: string;
   photo: string;
   bio: string;
 };
 
-export type AuthorByBookResponse = AuthorByBookMapped;
-export type GetAuthorByBookArgs = {
+export type CurrentAuthorResponse = MappedCurrentAuthor;
+export type GetCurrentAuthor = {
   key: string;
-};
-
-// LIB
-
-export type PathToImageProps = {
-  id: number | string;
-  type: 'id' | 'olid'
-  entity: 'author' | 'book';
-  size?: 'medium' | 'large';
 };

@@ -1,7 +1,9 @@
+import type { CurrentBookInShelf } from '@entities/shelf';
+
 export type AddToShelfArgs = {
-  bookId: string;
+  currentBook: CurrentBookInShelf;
 };
 
 export type AddToShelfProps = {
-  bookId: string;
+  currentBook: CurrentBookInShelf;
 };
