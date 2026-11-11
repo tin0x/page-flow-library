@@ -1,12 +1,11 @@
-
-import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle'
+import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import ResultListWidget from '@widgets/result-list-widget/ui/ResultListWidget';
 
 const SearchResultPage = () => {
-  useToggleTitle('Search Result')
+  useToggleTitle('Search Result');
 
   return (
-    <div className='flex-1'>
+    <div className="flex-1">
       <ResultListWidget />
     </div>
   );

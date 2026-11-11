@@ -2,13 +2,18 @@ import type { BookItemProps } from '@entities/book/types';
 import cn from '@shared/lib/utils/cn';
 import Image from '@shared/ui/image/Image';
 
-const BookItem = ({ className, cover, title, author, year, rating }: BookItemProps) => {
+const BookItem = ({ className, imageClass, cover, title, author, year, rating }: BookItemProps) => {
   return (
-    <div className={cn('flex items-center gap-12.5', className)}>
-      <Image className="h-35 w-25 rounded-md" type="product" src={cover} alt={`${title}-${author}-${year}`} />
-      <div className="flex flex-col gap-5">
-        <p className="text-xl">{title}</p>
-        <span className="text-base">{`${author}, ${year}`}</span>
+    <div className={cn('bg-bg-primary flex items-center gap-12.5 rounded-2xl p-4', className)}>
+      <Image
+        className={cn('h-35 w-25 shrink-0 rounded-md', imageClass)}
+        type="product"
+        src={cover}
+        alt={`${title}-${author}-${year}`}
+      />
+      <div className="flex w-full min-w-0 flex-col gap-2">
+        <p className="truncate text-xl">{title}</p>
+        <span className="truncate text-base">{`${author}, ${year}`}</span>
         {rating && <span className="text-xl">{rating}</span>}
       </div>
     </div>

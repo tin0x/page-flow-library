@@ -7,7 +7,8 @@ const store = configureStore({
     [supabaseApi.reducerPath]: supabaseApi.reducer,
     [openLibraryApi.reducerPath]: openLibraryApi.reducer,
   },
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(supabaseApi.middleware).concat(openLibraryApi.middleware)
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(supabaseApi.middleware).concat(openLibraryApi.middleware),
 });
 
 export default store;

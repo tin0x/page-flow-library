@@ -1,11 +1,10 @@
-
 export const selectNavigation = [
-	{
-		name: 'Profile',
-		path: '/profile',
-	},
-	{
-		name: 'Favorite',
-		path: '/favorite',
-	},
-]
+  {
+    name: 'Profile',
+    path: '/profile',
+  },
+  {
+    name: 'Favorite',
+    path: '/favorite',
+  },
+];

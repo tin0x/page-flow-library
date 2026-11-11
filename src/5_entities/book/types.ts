@@ -1,5 +1,6 @@
 export type BookItemProps = {
   className?: string;
+  imageClass?: string;
   cover: string;
   title: string;
   author: string;
@@ -68,6 +69,18 @@ export type BookByResultResponse = {
 
 // By Category
 
+type TrendingCategory = {
+  type: 'trending';
+  value: 'weekly' | 'monthly' | 'daily' | 'yearly';
+};
+
+type SubjectsCategory = {
+  type: 'subjects';
+  value: 'fantasy' | 'romance' | 'fiction' | 'mystery';
+};
+
+export type Categories = TrendingCategory | SubjectsCategory;
+
 export type MappedBookByCategory = {
   id: string;
   title: string;
@@ -79,7 +92,7 @@ export type MappedBookByCategory = {
 };
 
 export type GetBooksByCategoryArgs = {
-  category: string;
+  category: Categories;
   limit: number;
 };
 

@@ -11,13 +11,10 @@ const useRegister = ({ setError }: { setError: UseFormSetError<RegisterForm> }) 
       await register({ email, password: confirmPassword, fullName }).unwrap();
     } catch (err) {
       const apiError = err as AppError;
-      setError(
-        'root.serverError',
-        {
-          type: 'server',
-          message: apiError.message,
-        },
-      );
+      setError('root.serverError', {
+        type: 'server',
+        message: apiError.message,
+      });
     }
   };
 

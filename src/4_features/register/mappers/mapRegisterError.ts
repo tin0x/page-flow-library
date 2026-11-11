@@ -12,8 +12,8 @@ const mapRegisterError = (error: AuthError) => {
     case 'invalid_credentials':
       return createAppError(error.status ?? 400, 'Check if the data has been entered correctly.');
 
-		default:
-			return createAppError(error.status ?? 500, 'An unknown error occurred, please try again.')
+    default:
+      return createAppError(error.status ?? 500, 'An unknown error occurred, please try again.');
   }
 };
 

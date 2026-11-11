@@ -1,1 +1,1 @@
-export { default } from './ui/Logout'
+export { default } from './ui/Logout';

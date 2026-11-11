@@ -39,7 +39,7 @@ export const bookApi = openLibraryApi.injectEndpoints({
     }),
     getBooksByCategory: builder.query<BooksByCategoryResponse, GetBooksByCategoryArgs>({
       query: ({ category, limit }) => ({
-        url: `${category}.json`,
+        url: `${category.type}/${category.value}.json`,
         params: {
           limit,
         },

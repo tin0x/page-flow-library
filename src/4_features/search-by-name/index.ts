@@ -1,1 +1,1 @@
-export { default } from './ui/SearchByName'
+export { default } from './ui/SearchByName';

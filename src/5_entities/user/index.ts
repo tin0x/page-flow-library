@@ -1,1 +1,1 @@
-export { default } from './ui/UserSelect'
+export { default } from './ui/UserSelect';

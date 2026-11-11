@@ -10,13 +10,13 @@ const PrintDate = () => {
       <ul className="flex justify-between gap-10">
         <li>
           <div className="flex items-center gap-4">
-            <ClockIcon className="text-accent w-7 h-7" />
+            <ClockIcon className="text-accent h-7 w-7" />
             <span>{time}</span>
           </div>
         </li>
         <li>
           <div className="flex items-center gap-4">
-            <CalendarIcon className="text-accent w-7 h-7" />
+            <CalendarIcon className="text-accent h-7 w-7" />
             <span>{date}</span>
           </div>
         </li>

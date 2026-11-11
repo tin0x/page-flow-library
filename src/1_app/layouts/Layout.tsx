@@ -14,13 +14,13 @@ const Layout = () => {
       <aside>
         <AsideWidget />
       </aside>
-      <div className="grid grid-rows-[auto_1fr] px-12 py-9.5">
+      <div className="bg-bg-secondary grid min-w-0 grid-rows-[auto_1fr] px-12 py-9.5">
         <HeaderWidget>
           <SearchByName />
           <PrintDate />
           <UserSelectWidget />
         </HeaderWidget>
-        <main className='flex flex-col'>
+        <main className="flex min-w-0 flex-col">
           <Outlet />
         </main>
       </div>

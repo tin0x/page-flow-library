@@ -20,7 +20,7 @@ const AboutAuthorCard = ({ name, photo, birthDate, bio }: AboutAuthorCardProps) 
             Bio: <span className="text-primary">{bio}</span>
           </p>
         </div>
-        <Image className="h-75 w-75 rounded-circle" type="avatar" src={photo} />
+        <Image className="rounded-circle h-75 w-75" type="avatar" src={photo} />
       </div>
     </div>
   );
