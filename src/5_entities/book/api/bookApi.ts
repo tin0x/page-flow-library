@@ -1,13 +1,17 @@
+import mapBookByCategory from '@entities/book/mapper/mapBookByCategory';
 import mapBookByResult from '@entities/book/mapper/mapBookByResult';
 import mapAuthorByBook from '@entities/book/mapper/mapCurrentAuthor';
 import mapCurrentBook from '@entities/book/mapper/mapCurrentBook';
 import { AuthorByBookSchema } from '@entities/book/schemas/AuthorByBookSchema';
+import { BooksByCategorySchema } from '@entities/book/schemas/BookByCategorySchema';
 import { BookByResultSchema } from '@entities/book/schemas/BookByResultSchema';
 import { CurrentBookSchema } from '@entities/book/schemas/CurrentBookSchema';
 import type {
   BookByResultResponse,
+  BooksByCategoryResponse,
   CurrentAuthorResponse,
   CurrentBookResponse,
+  GetBooksByCategoryArgs,
   GetCurrentAuthor,
   GetCurrentBookArgs,
   SearchBookByResultArgs,
@@ -33,6 +37,18 @@ export const bookApi = openLibraryApi.injectEndpoints({
         return { totalCount: num_found, books: listOfBooks };
       },
     }),
+    getBooksByCategory: builder.query<BooksByCategoryResponse, GetBooksByCategoryArgs>({
+      query: ({ category, limit }) => ({
+        url: `${category}.json`,
+        params: {
+          limit,
+        },
+      }),
+      transformResponse: (rawData: unknown) => {
+        const response = BooksByCategorySchema.parse(rawData);
+        return response.works.map(mapBookByCategory);
+      },
+    }),
     getCurrentBook: builder.query<CurrentBookResponse, GetCurrentBookArgs>({
       query: ({ key }) => `${key}.json`,
       transformResponse: (rawData: unknown) => {
@@ -50,4 +66,9 @@ export const bookApi = openLibraryApi.injectEndpoints({
   }),
 });
 
-export const { useSearchBookByResultQuery, useGetCurrentBookQuery, useGetCurrentAuthorQuery } = bookApi;
+export const {
+  useSearchBookByResultQuery,
+  useGetBooksByCategoryQuery,
+  useGetCurrentBookQuery,
+  useGetCurrentAuthorQuery,
+} = bookApi;

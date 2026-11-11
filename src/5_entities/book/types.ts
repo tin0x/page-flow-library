@@ -42,6 +42,8 @@ export type PathToImageProps = {
 
 // API
 
+// By Result
+
 export type MappedBookByResult = {
   id: string;
   author: string;
@@ -63,6 +65,25 @@ export type BookByResultResponse = {
   totalCount: number;
   books: MappedBookByResult[];
 };
+
+// By Category
+
+export type MappedBookByCategory = {
+  id: string;
+  title: string;
+  author: string;
+  authorKey: string | undefined;
+  year: string;
+  cover: string;
+  rating: string;
+};
+
+export type GetBooksByCategoryArgs = {
+  category: string;
+  limit: number;
+};
+
+export type BooksByCategoryResponse = MappedBookByCategory[];
 
 // Current Book and Author
 
