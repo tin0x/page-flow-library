@@ -9,7 +9,6 @@ const mapBookByCategory = (dto: BookByCategoryDTO): MappedBookByCategory => ({
   authorKey: dto?.author_key?.[0],
   year: dto?.first_publish_year?.toString() ?? 'unknown',
   cover: dto?.cover_i ? pathToImage({ id: dto.cover_i, type: 'id', entity: 'book' }) : '',
-  rating: dto.ratings_average?.toFixed(1) ?? '??',
 });
 
 export default mapBookByCategory;

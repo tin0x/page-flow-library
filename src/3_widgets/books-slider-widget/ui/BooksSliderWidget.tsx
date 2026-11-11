@@ -3,6 +3,7 @@ import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
 import SliderContainer from '@shared/ui/slider-container/SliderContainer';
 import useGetBooksByCategory from '@widgets/books-slider-widget/model/useGetBooksByCategory';
 import type { BooksSliderWidgetProps } from '@widgets/books-slider-widget/types';
+import { Link } from 'react-router-dom';
 
 const BooksSliderWidget = ({ title, category }: BooksSliderWidgetProps) => {
   const { books, isEmpty, isLoading, isError, refetch } = useGetBooksByCategory(category);
@@ -22,16 +23,17 @@ const BooksSliderWidget = ({ title, category }: BooksSliderWidgetProps) => {
   return (
     <SliderContainer title={title}>
       {books.map((book) => (
-        <li className="shrink-0 grow-0 basis-50 min-w-0" key={book.id}>
-          <BookItem
-            className="flex-col gap-5"
-            imageClass='w-full h-[215px]'
-            cover={book.cover}
-            title={book.title}
-            author={book.author}
-            year={book.year}
-            rating={book.rating}
-          />
+        <li className="min-w-0 shrink-0 grow-0 basis-50" key={book.id}>
+          <Link to={`book?bookKey=${book.id}&authorKey=${book.authorKey}`}>
+            <BookItem
+              className="flex-col gap-5 transition-transform duration-300 hover:scale-97"
+              imageClass="w-full h-[215px]"
+              cover={book.cover}
+              title={book.title}
+              author={book.author}
+              year={book.year}
+            />
+          </Link>
         </li>
       ))}
     </SliderContainer>

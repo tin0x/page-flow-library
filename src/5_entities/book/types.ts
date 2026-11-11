@@ -88,7 +88,6 @@ export type MappedBookByCategory = {
   authorKey: string | undefined;
   year: string;
   cover: string;
-  rating: string;
 };
 
 export type GetBooksByCategoryArgs = {

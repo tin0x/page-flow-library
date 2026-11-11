@@ -8,7 +8,6 @@ const BookByCategoryItemSchema = z.object({
   subject: z.array(z.string()).nullish(),
   first_publish_year: z.number().nullish(),
   cover_i: z.number().nullish(),
-  ratings_average: z.number().nullish(),
 });
 
 export const BooksByCategorySchema = z.object({
