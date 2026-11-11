@@ -13,7 +13,7 @@ const SelectMenu = ({ className, children, navigationSlot, actionSlot }: SelectM
   return (
     <div className={cn('relative min-w-50 text-xl', className)} ref={selectRef}>
       <button
-        className={cn('flex w-full items-center justify-between gap-4 rounded-3xl px-3 py-3.5 shadow-md')}
+        className={cn('flex w-full items-center justify-between bg-bg-primary gap-4 rounded-3xl px-3 py-3.5 shadow-md')}
         onClick={() => setShowMenu((prev) => !prev)}
       >
         {children}

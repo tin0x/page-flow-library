@@ -16,7 +16,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       <div className={cn('relative w-full', className)}>
         <input
           className={cn(
-            'border-secondary outline-accent text-primary w-full rounded-3xl border-0 p-4 pr-14 shadow-md focus:outline-2',
+            'border-secondary outline-accent bg-bg-primary text-primary w-full rounded-3xl border-0 p-4 pr-14 shadow-md focus:outline-2',
             classNameInput,
             {
               'outline-red-600': isInvalid,

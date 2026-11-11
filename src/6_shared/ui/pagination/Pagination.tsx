@@ -16,7 +16,7 @@ const Pagination = ({
   return (
     <div className="flex justify-center font-bold">
       <button
-        className="group hover:bg-accent rounded-l-lg border-2 border-black px-2 hover:text-white disabled:cursor-not-allowed"
+        className="group hover:bg-accent rounded-l-lg border-2 border-black px-2 bg-bg-primary hover:text-white disabled:cursor-not-allowed"
         onClick={handlePrevPage}
         disabled={isFirstPage}
       >
@@ -28,7 +28,7 @@ const Pagination = ({
           {pages[0] > 1 && (
             <>
               <button
-                className={cn('hover:bg-accent border-2 border-l-0 border-black px-6 py-5 text-xl hover:text-white', {
+                className={cn('hover:bg-accent border-2 border-l-0 bg-bg-primary border-black px-6 py-5 text-xl hover:text-white', {
                   'bg-accent text-white': currentPage === '1',
                 })}
                 onClick={() => handleTargetPage(1)}
@@ -36,7 +36,7 @@ const Pagination = ({
                 1
               </button>
 
-              {pages[0] > 2 && <div className="flex items-center border-2 border-l-0 border-black px-5.5">...</div>}
+              {pages[0] > 2 && <div className="flex items-center bg-bg-primary border-2 border-l-0 border-black px-5.5">...</div>}
             </>
           )}
         </li>
@@ -44,7 +44,7 @@ const Pagination = ({
         {pages.map((page) => (
           <li className="border-r-2 last:border-r-0" key={page}>
             <button
-              className={cn('hover:bg-accent border-y-2 border-black px-6 py-5 text-xl hover:text-white', {
+              className={cn('hover:bg-accent bg-bg-primary border-y-2 border-black px-6 py-5 text-xl hover:text-white', {
                 'bg-accent text-white': currentPage === String(page),
               })}
               onClick={() => handleTargetPage(page)}
@@ -57,11 +57,11 @@ const Pagination = ({
         {endPage < totalPages && (
           <li className="flex">
             {endPage < totalPages - 1 && (
-              <div className="flex items-center border-2 border-l-0 border-black px-5.5">...</div>
+              <div className="flex items-center bg-bg-primary border-2 border-l-0 border-black px-5.5">...</div>
             )}
 
             <button
-              className={cn('hover:bg-accent border-y-2 border-black px-6 py-5 text-xl hover:text-white', {
+              className={cn('hover:bg-accent bg-bg-primary border-y-2 border-black px-6 py-5 text-xl hover:text-white', {
                 'bg-accent text-white': currentPage === String(totalPages),
               })}
               onClick={() => handleTargetPage(totalPages)}
@@ -73,7 +73,7 @@ const Pagination = ({
       </ul>
 
       <button
-        className="group hover:bg-accent rounded-r-lg border-2 border-black px-2 hover:text-white disabled:cursor-not-allowed"
+        className="group hover:bg-accent rounded-r-lg border-2 border-black px-2 bg-bg-primary hover:text-white disabled:cursor-not-allowed"
         onClick={handleNextPage}
         disabled={isLastPage}
       >
