@@ -1,5 +1,6 @@
 import { BookItem } from '@entities/book';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
+import BookSliderSkeleton from '@shared/ui/skeletons/book-slider-skeleton/BookSliderSkeleton';
 import SliderContainer from '@shared/ui/slider-container/SliderContainer';
 import useGetBooksByCategory from '@widgets/books-slider-widget/model/useGetBooksByCategory';
 import type { BooksSliderWidgetProps } from '@widgets/books-slider-widget/types';
@@ -9,7 +10,7 @@ const BooksSliderWidget = ({ title, category }: BooksSliderWidgetProps) => {
   const { books, isEmpty, isLoading, isError, refetch } = useGetBooksByCategory(category);
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <BookSliderSkeleton numberOfElements={10} />;
   }
 
   if (isEmpty) {
