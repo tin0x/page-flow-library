@@ -3,6 +3,7 @@ import z from 'zod';
 export const AuthorByBookSchema = z.object({
   name: z.string(),
   birth_date: z.string().nullish(),
+  death_date: z.string().nullish(),
   photos: z.array(z.number()).nullish(),
   bio: z
     .union([

@@ -2,6 +2,7 @@ import { AboutAuthorCard, BookCard } from '@entities/book';
 import AddToShelf from '@features/add-to-shelf';
 import RemoveFromShelf from '@features/remove-from-shelf';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
+import BookSkeleton from '@shared/ui/skeletons/book-skeleton/BookSkeleton';
 import useGetBook from '@widgets/book-widget/model/useGetBook';
 import useGetBookShelf from '@widgets/book-widget/model/useGetBookShelf';
 import { useSearchParams } from 'react-router-dom';
@@ -15,7 +16,7 @@ const BookWidget = () => {
   const isBookOnShelf = bookShelf?.some((item) => item.book.id === bookId);
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <BookSkeleton />;
   }
 
   if (isError) {
@@ -41,7 +42,13 @@ const BookWidget = () => {
   return (
     <section className="flex flex-col gap-8">
       <BookCard title={book.title} description={book.description} cover={book.cover} actionSlot={actionSlot} />
-      <AboutAuthorCard name={author.name} photo={author.photo} bio={author.bio} birthDate={author.birthDate} />
+      <AboutAuthorCard
+        name={author.name}
+        photo={author.photo}
+        bio={author.bio}
+        birthDate={author.birthDate}
+        deathDate={author.deathDate}
+      />
     </section>
   );
 };

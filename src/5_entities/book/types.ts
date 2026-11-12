@@ -29,6 +29,7 @@ export type AboutAuthorCardProps = {
   name: string;
   photo: string;
   birthDate: string;
+  deathDate: string;
   bio: string;
 };
 
@@ -116,6 +117,7 @@ export type CurrentBookResponse = MappedCurrentBook;
 export type MappedCurrentAuthor = {
   name: string;
   birthDate: string;
+  deathDate: string;
   photo: string;
   bio: string;
 };
