@@ -8,7 +8,7 @@ import useFetchSearchResult from '@widgets/result-list-widget/model/useFetchSear
 import { Link } from 'react-router-dom';
 
 const ResultListWidget = () => {
-  const { totalCount, books, isLoading, isEmpty, isFetching, isError } = useFetchSearchResult();
+  const { totalCount, books, shelfBooksIds, isLoading, isEmpty, isFetching, isError } = useFetchSearchResult();
   const {
     currentPage,
     pages,
@@ -49,7 +49,7 @@ const ResultListWidget = () => {
                   year={book.year}
                   rating={book.rating}
                   category={book.category}
-                  status={''}
+                  onShelf={shelfBooksIds.includes(book.id)}
                 />
               </Link>
             </li>

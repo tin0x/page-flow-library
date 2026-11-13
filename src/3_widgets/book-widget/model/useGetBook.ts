@@ -12,7 +12,6 @@ const useGetBook = () => {
   const {
     data: book,
     isLoading: isLoadingBook,
-    isFetching: isFetchingBook,
     isError: isErrorBook,
     refetch: refetchBook,
   } = useGetCurrentBookQuery(bookKey ? { key: bookKey } : skipToken);
@@ -20,7 +19,6 @@ const useGetBook = () => {
   const {
     data: author,
     isLoading: isLoadingAuthor,
-    isFetching: isFetchingAuthor,
     isError: isErrorAuthor,
     refetch: refetchAuthor,
   } = useGetCurrentAuthorQuery(authorKey ? { key: authorKey } : skipToken);
@@ -28,7 +26,6 @@ const useGetBook = () => {
   const {
     data: shelfBooks,
     isLoading: isLoadingShelfBooks,
-    isFetching: isFetchingShelfBooks,
     isError: isErrorShelfBooks,
   } = useGetBookShelfByIdsQuery(book?.id ? { bookIds: [book?.id] } : skipToken);
 
@@ -36,13 +33,7 @@ const useGetBook = () => {
     book,
     author,
     shelfBooksId: shelfBooks?.map((item) => item.book.id) ?? [],
-    isLoading:
-      isLoadingBook ||
-      isLoadingAuthor ||
-      isLoadingShelfBooks ||
-      isFetchingShelfBooks ||
-      isFetchingAuthor ||
-      isFetchingBook,
+    isLoading: isLoadingBook || isLoadingAuthor || isLoadingShelfBooks,
     isError: isErrorAuthor || isErrorBook || isErrorShelfBooks,
     refetch: () => {
       refetchAuthor();

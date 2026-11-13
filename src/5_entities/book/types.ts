@@ -15,7 +15,7 @@ export type BookRowProps = {
   year: string;
   rating: string;
   category: string;
-  status: string;
+  onShelf: boolean;
 };
 
 export type BookCardProps = {

@@ -5,13 +5,11 @@ import { useSearchParams } from 'react-router-dom';
 const useGetAuthor = () => {
   const [searchParams] = useSearchParams();
   const authorKey = searchParams.get('authorKey');
-  const { data, isLoading, isFetching, isError, refetch } = useGetCurrentAuthorQuery(
-    authorKey ? { key: authorKey } : skipToken,
-  );
+  const { data, isLoading, isError, refetch } = useGetCurrentAuthorQuery(authorKey ? { key: authorKey } : skipToken);
 
   return {
     author: data,
-    isLoading: isLoading || isFetching,
+    isLoading,
     isError,
     refetch,
   };
