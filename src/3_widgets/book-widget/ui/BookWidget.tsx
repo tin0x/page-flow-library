@@ -4,16 +4,10 @@ import RemoveFromShelf from '@features/remove-from-shelf';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
 import BookSkeleton from '@shared/ui/skeletons/book-skeleton/BookSkeleton';
 import useGetBook from '@widgets/book-widget/model/useGetBook';
-import useGetBookShelf from '@widgets/book-widget/model/useGetBookShelf';
-import { useSearchParams } from 'react-router-dom';
 
 const BookWidget = () => {
-  const [searchParams] = useSearchParams();
-  const { book, author, isLoading, isError, refetch } = useGetBook();
-  const { bookShelf, isLoadingBookShelf } = useGetBookShelf();
-
-  const bookId = searchParams.get('bookKey');
-  const isBookOnShelf = bookShelf?.some((item) => item.book.id === bookId);
+  const { book, author, shelfBooksId, isLoading, isError, refetch } = useGetBook();
+  const isBookOnShelf = shelfBooksId.includes(book?.id ?? '');
 
   if (isLoading) {
     return <BookSkeleton />;
@@ -28,8 +22,8 @@ const BookWidget = () => {
   }
 
   const actionSlot =
-    isLoadingBookShelf || !bookId ? null : isBookOnShelf ? (
-      <RemoveFromShelf bookId={bookId} />
+    isBookOnShelf ? (
+      <RemoveFromShelf bookId={book.id} />
     ) : (
       <AddToShelf
         currentBook={{

@@ -15,7 +15,7 @@ export type BookRowProps = {
   year: string;
   rating: string;
   category: string;
-  actionSlot: React.ReactNode;
+  status: string;
 };
 
 export type BookCardProps = {

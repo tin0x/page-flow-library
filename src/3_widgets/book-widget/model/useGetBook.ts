@@ -1,5 +1,6 @@
 import { useGetCurrentBookQuery } from '@entities/book';
 import { useGetCurrentAuthorQuery } from '@entities/book/api/bookApi';
+import { useGetBookShelfByIdsQuery } from '@entities/shelf/api/shelfApi';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useSearchParams } from 'react-router-dom';
 
@@ -24,11 +25,25 @@ const useGetBook = () => {
     refetch: refetchAuthor,
   } = useGetCurrentAuthorQuery(authorKey ? { key: authorKey } : skipToken);
 
+  const {
+    data: shelfBooks,
+    isLoading: isLoadingShelfBooks,
+    isFetching: isFetchingShelfBooks,
+    isError: isErrorShelfBooks,
+  } = useGetBookShelfByIdsQuery(book?.id ? { bookIds: [book?.id] } : skipToken);
+
   return {
     book,
     author,
-    isLoading: isLoadingBook || isLoadingAuthor || isFetchingAuthor || isFetchingBook,
-    isError: isErrorAuthor || isErrorBook,
+    shelfBooksId: shelfBooks?.map((item) => item.book.id) ?? [],
+    isLoading:
+      isLoadingBook ||
+      isLoadingAuthor ||
+      isLoadingShelfBooks ||
+      isFetchingShelfBooks ||
+      isFetchingAuthor ||
+      isFetchingBook,
+    isError: isErrorAuthor || isErrorBook || isErrorShelfBooks,
     refetch: () => {
       refetchAuthor();
       refetchBook();

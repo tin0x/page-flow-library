@@ -1,7 +1,7 @@
-import { useGetBookShelfQuery } from '@entities/shelf/api/shelfApi';
+import { useGetBookShelfByIdsQuery } from '@entities/shelf/api/shelfApi';
 
 const useGetBookShelf = () => {
-  const { data, isLoading, isFetching, isError, refetch } = useGetBookShelfQuery();
+  const { data, isLoading, isFetching, isError, refetch } = useGetBookShelfByIdsQuery();
 
   return {
     bookShelf: data ?? [],

@@ -27,3 +27,7 @@ export type BookShelf = {
   createdAt: string;
   book: CurrentBookInShelf;
 };
+
+export type GetBookShelfByIdsArgs = {
+  bookIds: string[];
+};

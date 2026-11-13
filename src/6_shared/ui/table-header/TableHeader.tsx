@@ -1,7 +1,7 @@
 import cn from '@shared/lib/utils/cn';
 import type { TableHeaderProps } from '@shared/ui/table-header/types';
 
-const titles = ['Title', 'Ratings', 'Category', 'Actions'];
+const titles = ['Title', 'Ratings', 'Category', 'Status'];
 
 const TableHeader = ({ className }: TableHeaderProps) => {
   return (

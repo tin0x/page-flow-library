@@ -1,6 +1,6 @@
 import mapBookShelf from '@entities/shelf/mappers/mapBookShelf';
 import mapShelfError from '@entities/shelf/mappers/mapShelfError';
-import type { BookShelf } from '@entities/shelf/types';
+import type { BookShelf, BookShelfDTO, GetBookShelfByIdsArgs } from '@entities/shelf/types';
 import { supabase } from '@shared/api/supabase/client';
 import supabaseApi from '@shared/api/supabase/supabaseApi';
 
@@ -21,8 +21,28 @@ const shelfApi = supabaseApi.injectEndpoints({
           };
         }
 
+        const typedData = (data ?? []) as unknown as BookShelfDTO[];
+
         return {
-          data: data.map(mapBookShelf),
+          data: typedData.map(mapBookShelf),
+        };
+      },
+      providesTags: [{ type: 'Shelf', id: 'LIST' }],
+    }),
+    getBookShelfByIds: builder.query<BookShelf[], GetBookShelfByIdsArgs>({
+      async queryFn({ bookIds }) {
+        const { data, error } = await supabase.from('shelf-books').select('*, books(*)').in('book_id', bookIds);
+
+        if (error) {
+          return {
+            error: mapShelfError(error),
+          };
+        }
+
+        const bookList = (data ?? []) as unknown as BookShelfDTO[];
+
+        return {
+          data: bookList.map(mapBookShelf),
         };
       },
       providesTags: [{ type: 'Shelf', id: 'LIST' }],
@@ -30,4 +50,4 @@ const shelfApi = supabaseApi.injectEndpoints({
   }),
 });
 
-export const { useGetBookShelfQuery } = shelfApi;
+export const { useGetBookShelfQuery, useGetBookShelfByIdsQuery } = shelfApi;

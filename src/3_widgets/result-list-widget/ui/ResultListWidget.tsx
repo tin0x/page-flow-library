@@ -49,7 +49,7 @@ const ResultListWidget = () => {
                   year={book.year}
                   rating={book.rating}
                   category={book.category}
-                  actionSlot={'stub'}
+                  status={''}
                 />
               </Link>
             </li>
