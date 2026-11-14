@@ -7,5 +7,5 @@ export type SelectProps = {
   title: string;
   options: Option[];
   selectedValue: string;
-  onSelect: (value: string) => void;
+  onSelect: (option: string) => void;
 };
