@@ -1,6 +1,10 @@
 const formatDate = (date: string) => {
   const targetDate = new Date(date);
 
+  if (isNaN(targetDate.getTime())) {
+    return 'unknown';
+  }
+
   return Intl.DateTimeFormat('en-US', {
     month: 'long',
     day: 'numeric',
