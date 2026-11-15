@@ -9,7 +9,7 @@ const mapCurrentBook = (dto: CurrentBookDTO): MappedCurrentBook => ({
   description:
     typeof dto?.description === 'string' ? dto?.description || 'unknown' : dto?.description?.value || 'unknown',
   cover: dto.covers?.[0] ? pathToImage({ id: dto.covers[0], type: 'id', entity: 'book', size: 'large' }) : '',
-  subject: dto.subjects.find((genre) => allowedCategories.includes(genre)) ?? 'unknown',
+  subject: dto?.subjects?.find((genre) => allowedCategories?.includes(genre)) ?? 'unknown',
 });
 
 export default mapCurrentBook;

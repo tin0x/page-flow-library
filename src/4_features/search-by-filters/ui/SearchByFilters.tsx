@@ -6,18 +6,25 @@ import Input from '@shared/ui/input/Input';
 import Select from '@shared/ui/select/Select';
 
 const SearchByFilters = () => {
-  const { filters, handleInput, handleSelect, handleFilter, handleSubmit } = useSearchByFilters();
+  const { filters, handleInput, handleSelect, handleFilter, handleSubmit, isValid } = useSearchByFilters();
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="flex">
-        <Input className="min-w-137.5" onChange={handleInput} placeholder="Press the Enter key" isSearch />
+    <form className="flex flex-col gap-8 text-lg" onSubmit={handleSubmit}>
+      <div className="flex gap-10">
+        <Input
+          className="min-w-137.5"
+          onChange={handleInput}
+          value={filters.search}
+          placeholder="Press the Enter key"
+        />
         <Select title="Sorted By" options={selectOptions} selectedValue={filters.sort} onSelect={handleSelect} />
       </div>
-      <FilterCheckboxGroup filters={filterOptions} selectedFilters={filters.filters} onSelect={handleFilter} />
-      <Button variant="primary" type="submit">
-        Apply
-      </Button>
+      <div className="flex justify-between gap-10">
+        <FilterCheckboxGroup filters={filterOptions} selectedFilters={filters.filters} onSelect={handleFilter} />
+        <Button className="w-max active:scale-95 scale-none duration-initial" disabled={!isValid} variant="primary" type="submit">
+          Apply
+        </Button>
+      </div>
     </form>
   );
 };

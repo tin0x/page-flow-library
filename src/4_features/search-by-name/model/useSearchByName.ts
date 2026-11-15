@@ -28,7 +28,7 @@ const useSearchByName = () => {
 
     setValue('');
 
-    navigate(`/search-result?${params}&page=1&limit=10`);
+    navigate(`/search-result?${params}&page=1`);
   };
 
   return { value, setValue, handleInput, handleSubmit };

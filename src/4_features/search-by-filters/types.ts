@@ -1,5 +1,5 @@
 export type SearchFilters = {
   search: string;
-  sort: string;
+  sort?: string;
   filters: string[];
 };

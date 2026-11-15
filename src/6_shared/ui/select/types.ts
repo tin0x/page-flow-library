@@ -6,6 +6,6 @@ type Option = {
 export type SelectProps = {
   title: string;
   options: Option[];
-  selectedValue: string;
+  selectedValue?: string;
   onSelect: (option: string) => void;
 };

@@ -8,7 +8,7 @@ import useFetchSearchResult from '@widgets/result-list-widget/model/useFetchSear
 import { Link } from 'react-router-dom';
 
 const ResultListWidget = () => {
-  const { totalCount, books, shelfBooksIds, isLoading, isEmpty, isFetching, isError } = useFetchSearchResult();
+  const { totalCount, books, shelfBooksIds, isIdle, isLoading, isEmpty, isFetching, isError } = useFetchSearchResult();
   const {
     currentPage,
     pages,
@@ -20,6 +20,10 @@ const ResultListWidget = () => {
     handlePrevPage,
     handleNextPage,
   } = usePagination({ totalCount });
+
+  if (isIdle) {
+    return <QueryPlaceholder type="emptyData" customMessage="Select filters to find the books you need" />;
+  }
 
   if (isLoading || isFetching) {
     return <ResultListSkeleton />;

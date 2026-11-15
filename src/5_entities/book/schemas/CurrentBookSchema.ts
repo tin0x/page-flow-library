@@ -13,7 +13,7 @@ export const CurrentBookSchema = z.object({
     .nullish(),
 
   covers: z.array(z.number()).nullish(),
-  subjects: z.array(z.string()),
+  subjects: z.array(z.string()).nullish(),
 });
 
 export type CurrentBookDTO = z.infer<typeof CurrentBookSchema>;

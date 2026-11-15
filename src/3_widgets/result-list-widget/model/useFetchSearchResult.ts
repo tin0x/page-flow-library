@@ -6,17 +6,20 @@ import { useSearchParams } from 'react-router-dom';
 const useFetchSearchResult = () => {
   const [searchParams] = useSearchParams();
 
-  const q = searchParams.get('q') ?? null;
+  const q = searchParams.get('q') ?? '';
+  const sort = searchParams.get('sort') ?? 'popular';
+  const subjects = searchParams.getAll('subject');
   const page = searchParams.get('page') ?? '1';
-  const limit = searchParams.get('limit') ?? '10';
+  const limit = '10';
 
   const {
     data: searchResult,
     isLoading: isLoadingSearchByResult,
     isError: isErrorSearchByResult,
     isFetching: isFetchingSearchByResult,
+    isUninitialized: isUninitializedSearchByResult,
     refetch,
-  } = useSearchBookByResultQuery(!q ? skipToken : { q, page, limit });
+  } = useSearchBookByResultQuery(!q ? skipToken : { q, sort, subject: subjects, page, limit });
 
   const bookIds = searchResult?.books?.map((book) => book.id) ?? [];
 
@@ -31,6 +34,7 @@ const useFetchSearchResult = () => {
     totalCount: searchResult?.totalCount ?? 0,
     books: searchResult?.books ?? [],
     shelfBooksIds: shelfBooks?.map((item) => item.book.id) ?? [],
+    isIdle: isUninitializedSearchByResult,
     isEmpty: searchResult?.books?.length === 0,
     isLoading: isLoadingSearchByResult || isLoadingShelfBooks,
     isFetching: isFetchingSearchByResult || isFetchingShelfBooks,

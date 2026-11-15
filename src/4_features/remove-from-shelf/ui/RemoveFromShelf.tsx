@@ -6,7 +6,7 @@ const RemoveFromShelf = ({ bookId }: RemoveFromShelfProps) => {
   const { isLoading, handleRemoveFromShelf } = useRemoveFromShelf(bookId);
 
   return (
-    <Button className="bg-red-700 text-white" onClick={handleRemoveFromShelf} disabled={isLoading}>
+    <Button className="bg-red-700 text-white w-full" onClick={handleRemoveFromShelf} disabled={isLoading}>
       Remove From Shelf
     </Button>
   );

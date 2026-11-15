@@ -11,7 +11,7 @@ export const navigationLinks = [
   {
     Icon: SearchIcon,
     name: 'Search',
-    path: '/search',
+    path: '/search?page=1',
   },
   {
     Icon: BookShelfIcon,

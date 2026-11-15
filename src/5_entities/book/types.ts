@@ -59,6 +59,8 @@ export type MappedBookByResult = {
 
 export type SearchBookByResultArgs = {
   q: string;
+  subject?: string[];
+  sort?: string;
   page: string;
   limit: string;
 };

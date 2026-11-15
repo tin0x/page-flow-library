@@ -7,28 +7,35 @@ const useSearchByFilters = () => {
 
   const [filters, setFilters] = useState<SearchFilters>({
     search: searchParams.get('q') || '',
-    sort: searchParams.get('sort') || 'relevance',
+    sort: searchParams.get('sort') || undefined,
     filters: searchParams.getAll('subject'),
   });
 
+  const isValid = Boolean(filters.filters.length > 0 && filters.sort && filters.search.length >= 3);
+
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    if (!isValid) return;
+
     e.preventDefault();
 
     setSearchParams(() => {
       const params = new URLSearchParams();
       params.set('q', filters.search);
-      params.set('sort', filters.sort);
+      if (filters.sort) params.set('sort', filters.sort);
       filters.filters.forEach((filter) => {
         params.append('subject', filter);
       });
+      params.set('page', '1');
 
       return params;
     });
   };
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.currentTarget.value;
+
     setFilters((prev) => {
-      return { ...prev, search: e.currentTarget.value };
+      return { ...prev, search: value };
     });
   };
 
@@ -47,7 +54,7 @@ const useSearchByFilters = () => {
     }));
   };
 
-  return { filters, handleInput, handleSelect, handleFilter, handleSubmit };
+  return { filters, handleInput, handleSelect, handleFilter, handleSubmit, isValid };
 };
 
 export default useSearchByFilters;

@@ -21,15 +21,22 @@ import openLibraryApi from '@shared/api/open-library/openLibraryApi';
 export const bookApi = openLibraryApi.injectEndpoints({
   endpoints: (builder) => ({
     searchBookByResult: builder.query<BookByResultResponse, SearchBookByResultArgs>({
-      query: ({ q, page, limit }) => ({
-        url: 'search.json',
-        params: {
+      query: ({ q, subject, sort, page, limit }) => {
+        const params = new URLSearchParams({
           q,
+          fields: 'title,author_name,author_key,subject,key,first_publish_year,cover_i,ratings_average',
           page,
           limit,
-          fields: 'title,author_name,author_key,subject,key,first_publish_year,cover_i,ratings_average',
-        },
-      }),
+        });
+
+        if (sort) params.set('sort', sort);
+
+        subject?.forEach((item) => params.append('subject', item));
+
+        return {
+          url: `search.json?${params.toString()}`,
+        };
+      },
       transformResponse: (rawData: unknown) => {
         const { num_found, docs } = BookByResultSchema.parse(rawData);
         const listOfBooks = docs.map(mapBookByResult).filter((book) => book?.authorKey);
