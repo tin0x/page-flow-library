@@ -7,7 +7,7 @@ const useFetchSearchResult = () => {
   const [searchParams] = useSearchParams();
 
   const q = searchParams.get('q') ?? '';
-  const sort = searchParams.get('sort') ?? 'popular';
+  const sort = searchParams.get('sort') ?? undefined;
   const subjects = searchParams.getAll('subject');
   const page = searchParams.get('page') ?? '1';
   const limit = '10';
