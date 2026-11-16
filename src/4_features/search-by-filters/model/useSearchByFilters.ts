@@ -33,9 +33,13 @@ const useSearchByFilters = () => {
 
   const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.currentTarget.value;
+    const formattedValue = value
+      .trimStart()
+      .replace(/[^A-Z0-9-\s]/gi, '')
+      .replace(/\s{2,}/g, ' ');
 
     setFilters((prev) => {
-      return { ...prev, search: value };
+      return { ...prev, search: formattedValue };
     });
   };
 
