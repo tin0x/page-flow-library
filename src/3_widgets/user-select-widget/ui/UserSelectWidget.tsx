@@ -19,7 +19,7 @@ const UserSelectWidget = () => {
 
   const navigation = selectNavigation.map(({ path, name }) => (
     <li key={path}>
-      <Link className="block" key={path} to={path}>
+      <Link className="block text-center px-2 py-2 hover:bg-accent hover:text-white rounded-2xl" key={path} to={path}>
         {name}
       </Link>
     </li>

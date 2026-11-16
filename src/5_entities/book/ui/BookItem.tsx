@@ -4,7 +4,7 @@ import Image from '@shared/ui/image/Image';
 
 const BookItem = ({ className, imageClass, cover, title, author, year, rating }: BookItemProps) => {
   return (
-    <div className={cn('bg-bg-primary flex items-center gap-12.5 rounded-2xl p-4', className)}>
+    <div className={cn('bg-bg-primary flex items-center gap-12.5 overflow-hidden rounded-2xl p-4', className)}>
       <Image
         className={cn('h-35 w-25 shrink-0 rounded-md', imageClass)}
         type="product"

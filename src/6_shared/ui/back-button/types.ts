@@ -1,3 +1,3 @@
 export type BackButtonProps = {
-  name: string;
+  name?: string;
 };

@@ -5,7 +5,7 @@ const BookCard = ({ title, description, cover, actionSlot }: BookCardProps) => {
   return (
     <div className="flex gap-10">
       <Image className="h-120 w-75 rounded-xl" src={cover} type="product" alt="cover-book" />
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5 w-full">
         <h1 className="text-3xl">{title}</h1>
         <div className="text-xl italic">
           <p>{description}</p>

@@ -10,7 +10,7 @@ const AsideWidget = ({ className }: AsideWidgetProps) => {
       <div className="flex flex-col gap-25">
         <Logo path="/" />
         <nav>
-          <ul className="flex flex-col">
+          <ul className="flex flex-col text-lg">
             {navigationLinks.map((link) => (
               <li key={link.name}>
                 <NavLink
@@ -41,7 +41,7 @@ const AsideWidget = ({ className }: AsideWidgetProps) => {
           </ul>
         </nav>
       </div>
-      <ul className="flex flex-col">
+      <ul className="flex flex-col text-lg">
         {helpLinks.map((link) => (
           <li key={link.label}>
             <NavLink

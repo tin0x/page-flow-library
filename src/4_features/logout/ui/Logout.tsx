@@ -5,7 +5,7 @@ const Logout = () => {
   const { handleLogout, isLoading } = useLogout();
 
   return (
-    <Button type="button" disabled={isLoading} onClick={handleLogout}>
+    <Button className='bg-red-600 px-2 py-2 text-white rounded-2xl' type="button" disabled={isLoading} onClick={handleLogout}>
       Logout
     </Button>
   );
