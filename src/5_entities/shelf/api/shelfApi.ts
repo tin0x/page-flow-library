@@ -1,19 +1,24 @@
 import mapBookShelf from '@entities/shelf/mappers/mapBookShelf';
 import mapShelfError from '@entities/shelf/mappers/mapShelfError';
-import type { BookShelf, BookShelfDTO, GetBookShelfByIdsArgs } from '@entities/shelf/types';
+import type { BookShelf, BookShelfDTO, GetBookShelfArgs, GetBookShelfByIdsArgs } from '@entities/shelf/types';
 import { supabase } from '@shared/api/supabase/client';
 import supabaseApi from '@shared/api/supabase/supabaseApi';
 
 const shelfApi = supabaseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getBookShelf: builder.query<BookShelf[], void>({
-      async queryFn() {
-        const { data, error } = await supabase.from('shelf-books').select(`
+    getBookShelf: builder.query<BookShelf[], GetBookShelfArgs>({
+      async queryFn({ status }) {
+        let query = supabase.from('shelf-books').select(`
 					status,
-					is_favorite,
 					created_at,
 					books(*)
 					`);
+
+        if (status && status !== 'all') {
+          query = query.eq('status', status);
+        }
+
+        const { data, error } = await query;
 
         if (error) {
           return {

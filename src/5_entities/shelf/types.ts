@@ -1,6 +1,5 @@
 export type BookShelfDTO = {
   status: string;
-  is_favorite: boolean;
   created_at: string;
   books: {
     id: string;
@@ -23,11 +22,29 @@ export type CurrentBookInShelf = {
 
 export type BookShelf = {
   status: string;
-  isFavorite: boolean;
   createdAt: string;
   book: CurrentBookInShelf;
 };
 
+export type GetBookShelfArgs = {
+  status?: string;
+};
+
 export type GetBookShelfByIdsArgs = {
   bookIds: string[];
+};
+
+export type ShelfItemProps = {
+  book: {
+    id: string;
+    cover: string;
+    title: string;
+    author: string;
+    rating?: string;
+  };
+  shelfInfo: {
+    status: string;
+    whenAdded: string;
+  };
+  actionSlots: React.ReactNode;
 };

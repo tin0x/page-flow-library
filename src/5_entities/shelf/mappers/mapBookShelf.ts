@@ -6,7 +6,6 @@ const mapBookShelf = (dto: BookShelfDTO): BookShelf => {
 
   return {
     status: dto.status,
-    isFavorite: dto.is_favorite,
     createdAt: dto.created_at,
     book: {
       id: book.id,

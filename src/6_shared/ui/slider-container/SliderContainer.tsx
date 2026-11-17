@@ -7,7 +7,7 @@ const SliderContainer = ({ title, children }: SliderContainerProps) => {
   return (
     <div className="flex flex-col gap-10">
       {title && <h3 className="text-primary text-2xl">{title}</h3>}
-      <div className="overflow-hidden" ref={emblaRef}>
+      <div className="overflow-hidden py-2" ref={emblaRef}>
         <ul className="flex touch-pan-y touch-pinch-zoom gap-10 select-none">{children}</ul>
       </div>
     </div>
