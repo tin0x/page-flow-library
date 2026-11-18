@@ -1,7 +1,7 @@
 import { AboutAuthorCard, BookCard } from '@entities/book';
 import AddToShelf from '@features/add-to-shelf';
 import RemoveFromShelf from '@features/remove-from-shelf';
-import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle'
+import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
 import BookSkeleton from '@shared/ui/skeletons/book-skeleton/BookSkeleton';
 import useGetBook from '@widgets/book-widget/model/useGetBook';
@@ -9,7 +9,7 @@ import useGetBook from '@widgets/book-widget/model/useGetBook';
 const BookWidget = () => {
   const { book, author, shelfBooksId, isLoading, isError, refetch } = useGetBook();
   const isBookOnShelf = shelfBooksId.includes(book?.id ?? '');
-  useToggleTitle(book?.title || 'Current Book')
+  useToggleTitle(book?.title || 'Current Book');
 
   if (isLoading) {
     return <BookSkeleton />;
@@ -23,17 +23,17 @@ const BookWidget = () => {
     return <QueryPlaceholder type="emptyData" />;
   }
 
-  const actionSlot =
-    isBookOnShelf ? (
-      <RemoveFromShelf bookId={book.id} />
-    ) : (
-      <AddToShelf
-        currentBook={{
-          ...book,
-          author: author?.name,
-        }}
-      />
-    );
+  const actionSlot = isBookOnShelf ? (
+    <RemoveFromShelf bookId={book.id} />
+  ) : (
+    <AddToShelf
+      currentBook={{
+        ...book,
+        authorId: author?.id,
+        author: author?.name,
+      }}
+    />
+  );
 
   return (
     <section className="flex flex-col gap-8">

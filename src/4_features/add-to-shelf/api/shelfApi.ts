@@ -11,6 +11,7 @@ const shelfApi = supabaseApi.injectEndpoints({
           {
             id: currentBook.id,
             title: currentBook.title,
+            author_id: currentBook.authorId,
             author: currentBook.author,
             description: currentBook.description,
             cover: currentBook.cover,

@@ -1,6 +1,6 @@
 export type SelectMenuProps = {
   className?: string;
+  selectSlot: React.ReactNode;
   children: React.ReactNode;
-  navigationSlot?: React.ReactNode;
   actionSlot?: React.ReactNode;
 };

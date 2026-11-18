@@ -10,7 +10,15 @@ const ListOfTabs = ({ tabs }: ListOfTabsProps) => {
           <NavLink
             to={tab.path}
             className={({ isActive }) =>
-              cn('hover:bg-accent px-5 py-4 hover:text-white', { 'bg-accent text-white': isActive })
+              cn('px-5 py-4 hover:bg-black/10 hover:text-black', {
+                'bg-tab-all text-tab-text hover:bg-tab-all hover:text-tab-text': isActive && tab.name === 'All',
+                'bg-tab-reading hover:bg-tab-reading text-tab-text hover:text-tab-text':
+                  isActive && tab.name === 'Reading',
+                'bg-tab-finished text-tab-text hover:bg-tab-finished hover:text-tab-text':
+                  isActive && tab.name === 'Finished',
+                'bg-tab-favorites text-tab-text hover:bg-tab-favorites hover:text-tab-text':
+                  isActive && tab.name === 'Favorites',
+              })
             }
           >
             {tab.name}

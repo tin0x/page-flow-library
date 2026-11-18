@@ -4,6 +4,7 @@ import formatDate from '@shared/lib/utils/formatDate';
 import { pathToImage } from '../lib/pathToImage';
 
 const mapAuthorByBook = (dto: CurrentAuthorDTO): MappedCurrentAuthor => ({
+  id: dto?.key ? dto.key.replace('/authors/', '') : '',
   name: dto.name,
   birthDate: dto?.birth_date ? formatDate(dto.birth_date) : 'unknown',
   deathDate: dto?.death_date ? formatDate(dto.death_date) : '',

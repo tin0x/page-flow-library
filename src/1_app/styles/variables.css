@@ -2,14 +2,21 @@
   --color-primary: #4d4d4d;
   --color-secondary: #8a8a8a;
   --color-accent: #f27851;
+
   --color-bg-primary: #ffffff;
   --color-bg-secondary: #f3f3f7;
 
-  --radius-sm: 5px;
   --radius-md: 10px;
   --radius-lg: 30px;
   --radius-circle: 50%;
 
   --font-revue: 'Revue', sans-serif;
   --font-digital: 'DS-Digital', sans-serif;
+}
+@theme inline {
+  --color-tab-all: --alpha(var(--color-black) / 50%);
+  --color-tab-reading: var(--color-accent);
+  --color-tab-finished: var(--color-green-600);
+  --color-tab-favorites: var(--color-pink-600);
+  --color-tab-text: var(--color-white);
 }

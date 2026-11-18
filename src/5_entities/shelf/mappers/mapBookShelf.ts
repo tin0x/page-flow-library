@@ -11,6 +11,7 @@ const mapBookShelf = (dto: BookShelfDTO): BookShelf => {
       id: book.id,
       title: book.title,
       description: book.description,
+      authorId: book.author_id,
       author: book.author,
       cover: book.cover,
       subject: allowedCategories.includes(book.subject) ? book.subject : 'unknown',

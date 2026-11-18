@@ -117,6 +117,7 @@ export type GetCurrentBookArgs = {
 export type CurrentBookResponse = MappedCurrentBook;
 
 export type MappedCurrentAuthor = {
+  id: string;
   name: string;
   birthDate: string;
   deathDate: string;

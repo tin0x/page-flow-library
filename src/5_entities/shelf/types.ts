@@ -1,10 +1,13 @@
+export type Status = 'all' | 'reading' | 'finished' | 'favorites';
+
 export type BookShelfDTO = {
-  status: string;
+  status: Status;
   created_at: string;
   books: {
     id: string;
     title: string;
     description: string;
+    author_id: string;
     author: string;
     cover: string;
     subject: string;
@@ -14,6 +17,7 @@ export type BookShelfDTO = {
 export type CurrentBookInShelf = {
   id: string;
   title: string;
+  authorId: string;
   author: string;
   description: string;
   cover: string;
@@ -21,13 +25,13 @@ export type CurrentBookInShelf = {
 };
 
 export type BookShelf = {
-  status: string;
+  status: Status;
   createdAt: string;
   book: CurrentBookInShelf;
 };
 
 export type GetBookShelfArgs = {
-  status?: string;
+  status?: Status;
 };
 
 export type GetBookShelfByIdsArgs = {
@@ -39,12 +43,14 @@ export type ShelfItemProps = {
     id: string;
     cover: string;
     title: string;
+    authorId: string;
     author: string;
     rating?: string;
   };
   shelfInfo: {
-    status: string;
+    status: Status;
     whenAdded: string;
   };
-  actionSlots: React.ReactNode;
+  renderStatusAction: ({ bookId }: { bookId: string }) => React.ReactNode;
+  actionSlots?: React.ReactNode;
 };

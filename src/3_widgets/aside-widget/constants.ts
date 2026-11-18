@@ -16,7 +16,7 @@ export const navigationLinks = [
   {
     Icon: BookShelfIcon,
     name: 'My Shelf',
-    path: '/my-shelf',
+    path: '/my-shelf/all',
   },
 ];
 
