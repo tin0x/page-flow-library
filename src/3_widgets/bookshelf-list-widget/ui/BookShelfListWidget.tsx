@@ -3,6 +3,7 @@ import ShelfItem from '@entities/shelf/ui/ShelfItem';
 import ChangeBookStatus from '@features/change-book-status/ui/ChangeBookStatus';
 import RemoveFromShelf from '@features/remove-from-shelf';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
+import BookShelfListSkeleton from '@shared/ui/skeletons/bookshelf-list-skeleton/BookShelfListSkeleton';
 import { statusButton } from '@widgets/bookshelf-list-widget/model/constants';
 import useGetBookshelf from '@widgets/bookshelf-list-widget/model/useGetBookshelf';
 import { useCallback } from 'react';
@@ -23,7 +24,7 @@ const BookShelfListWidget = () => {
   }, []);
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <BookShelfListSkeleton />;
   }
 
   if (isEmpty) {
