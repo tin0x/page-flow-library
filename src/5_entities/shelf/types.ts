@@ -51,6 +51,6 @@ export type ShelfItemProps = {
     status: Status;
     whenAdded: string;
   };
-  renderStatusAction: ({ bookId }: { bookId: string }) => React.ReactNode;
+  renderStatusAction: ({ status, bookId }: { status: Status; bookId: string }) => React.ReactNode;
   actionSlots?: React.ReactNode;
 };

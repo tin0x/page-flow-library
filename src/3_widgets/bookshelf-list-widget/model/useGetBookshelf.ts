@@ -9,6 +9,7 @@ const useGetBookshelf = () => {
 
   return {
     bookShelf: data ?? [],
+    isEmpty: data?.length === 0,
     isLoading: isLoading || isFetching,
     isError,
     refetch,

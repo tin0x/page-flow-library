@@ -3,5 +3,6 @@ export type RemoveFromShelfArgs = {
 };
 
 export type RemoveFromShelfProps = {
+  style?: 'button' | 'icon';
   bookId: string;
 };

@@ -5,7 +5,7 @@ import Dropdown from '@shared/ui/dropdown/Dropdown';
 import type { SelectMenuProps } from '@shared/ui/select-menu/types';
 import { useRef, useState } from 'react';
 
-const SelectMenu = ({ className, selectSlot, children, actionSlot }: SelectMenuProps) => {
+const SelectMenu = ({ className, buttonStyle, selectSlot, children, actionSlot }: SelectMenuProps) => {
   const selectRef = useRef<HTMLDivElement | null>(null);
   const [showMenu, setShowMenu] = useState(false);
   useClickOutside(selectRef, () => setShowMenu(false));
@@ -13,7 +13,10 @@ const SelectMenu = ({ className, selectSlot, children, actionSlot }: SelectMenuP
   return (
     <div className={cn('relative min-w-50 text-xl', className)} ref={selectRef}>
       <button
-        className={cn('bg-bg-primary flex w-full items-center justify-between gap-4 rounded-3xl px-3 py-3.5 shadow-md')}
+        className={cn(
+          'bg-bg-primary flex w-full items-center justify-between gap-4 rounded-3xl px-3 py-3.5 shadow-md',
+          buttonStyle,
+        )}
         onClick={() => setShowMenu((prev) => !prev)}
       >
         {selectSlot}

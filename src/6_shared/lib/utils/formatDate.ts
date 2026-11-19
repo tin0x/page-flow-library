@@ -6,7 +6,7 @@ const formatDate = (date: string) => {
   }
 
   return Intl.DateTimeFormat('en-US', {
-    month: 'long',
+    month: 'short',
     day: 'numeric',
     year: 'numeric',
   }).format(targetDate);
