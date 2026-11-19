@@ -4,7 +4,7 @@ export const selectNavigation = [
     path: '/profile',
   },
   {
-    name: 'Favorite',
-    path: '/favorite',
+    name: 'Favorites',
+    path: '/my-shelf/favorites',
   },
 ];
