@@ -3,6 +3,9 @@ export type RemoveFromShelfArgs = {
 };
 
 export type RemoveFromShelfProps = {
+  onRemoveSuccess?: () => void;
+  onBeforeRemove?: () => void;
+  buttonText?: string;
   style?: 'button' | 'icon';
   bookId: string;
 };

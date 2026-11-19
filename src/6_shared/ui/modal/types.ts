@@ -1,6 +1,6 @@
 export type ModalProps = {
   className?: string;
   customMessage?: string;
-  onConfirm: () => void;
+  actionSlot: React.ReactNode;
   onCancel: () => void;
 };

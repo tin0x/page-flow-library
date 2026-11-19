@@ -3,15 +3,19 @@ import ShelfItem from '@entities/shelf/ui/ShelfItem';
 import ChangeBookStatus from '@features/change-book-status/ui/ChangeBookStatus';
 import RemoveFromShelf from '@features/remove-from-shelf';
 import useMinimumLoading from '@shared/lib/utils/useMinimumLoading';
+import Modal from '@shared/ui/modal/Modal';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
 import BookShelfListSkeleton from '@shared/ui/skeletons/bookshelf-list-skeleton/BookShelfListSkeleton';
 import { statusButton } from '@widgets/bookshelf-list-widget/model/constants';
 import useGetBookshelf from '@widgets/bookshelf-list-widget/model/useGetBookshelf';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
 const BookShelfListWidget = () => {
+  const [selectedBookId, setSelectedBookId] = useState<string | null>(null);
   const { bookShelf, isLoading, isEmpty, isError, refetch } = useGetBookshelf();
   const showLoading = useMinimumLoading(isLoading, 500);
+
+  const onRemoveSuccess = () => setSelectedBookId(null);
 
   const renderStatusAction = useCallback(({ status, bookId }: { status: Status; bookId: string }) => {
     return statusButton
@@ -38,18 +42,32 @@ const BookShelfListWidget = () => {
   }
 
   return (
-    <ul className="grid grid-cols-3 gap-20">
-      {bookShelf.map((item) => (
-        <li key={item.book.id}>
-          <ShelfItem
-            book={item.book}
-            shelfInfo={{ status: item.status, whenAdded: item.createdAt }}
-            renderStatusAction={renderStatusAction}
-            actionSlots={<RemoveFromShelf bookId={item.book.id} style="icon" />}
-          />
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="grid grid-cols-3 gap-20">
+        {bookShelf.map((item) => (
+          <li key={item.book.id}>
+            <ShelfItem
+              book={item.book}
+              shelfInfo={{ status: item.status, whenAdded: item.createdAt }}
+              renderStatusAction={renderStatusAction}
+              actionSlots={
+                <RemoveFromShelf
+                  onBeforeRemove={() => setSelectedBookId(item.book.id)}
+                  bookId={item.book.id}
+                  style="icon"
+                />
+              }
+            />
+          </li>
+        ))}
+      </ul>
+      {selectedBookId && (
+        <Modal
+          onCancel={() => setSelectedBookId(null)}
+          actionSlot={<RemoveFromShelf onRemoveSuccess={onRemoveSuccess} bookId={selectedBookId} style="button" buttonText="Confirm" />}
+        />
+      )}
+    </>
   );
 };
 
