@@ -4,7 +4,7 @@ import TrashIcon from '@shared/assets/icons/trash-icon.svg?react';
 import cn from '@shared/lib/utils/cn';
 import Button from '@shared/ui/button/Button';
 
-const RemoveFromShelf = ({ buttonText, style = 'button', bookId, onBeforeRemove, onRemoveSuccess }: RemoveFromShelfProps) => {
+const RemoveFromShelf = ({ style = 'button', bookId, onBeforeRemove, onRemoveSuccess }: RemoveFromShelfProps) => {
   const { isLoading, handleRemoveFromShelf } = useRemoveFromShelf(bookId, onRemoveSuccess);
 
   const handleClick = onBeforeRemove ?? handleRemoveFromShelf;
@@ -19,7 +19,7 @@ const RemoveFromShelf = ({ buttonText, style = 'button', bookId, onBeforeRemove,
     </button>
   ) : (
     <Button className="w-full bg-red-700 text-white" onClick={handleClick} disabled={isLoading}>
-      {buttonText ?? 'Remove From Shelf'}
+      Remove from Shelf
     </Button>
   );
 };

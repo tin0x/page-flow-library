@@ -1,13 +1,16 @@
 import UserSelect from '@entities/user';
 import Logout from '@features/logout';
+import Modal from '@shared/ui/modal/Modal';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
 import UserSelectSkeleton from '@shared/ui/skeletons/user-select-skeleton/UserSelectSkeleton';
 import { selectNavigation } from '@widgets/user-select-widget/constants';
 import useFetchUserPreview from '@widgets/user-select-widget/model/useFetchUserPreview';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const UserSelectWidget = () => {
   const { user, isLoading, isError, refetch } = useFetchUserPreview();
+  const [showModal, setShowModal] = useState(false);
 
   if (isLoading) {
     return <UserSelectSkeleton />;
@@ -19,13 +22,30 @@ const UserSelectWidget = () => {
 
   const navigation = selectNavigation.map(({ path, name }) => (
     <li key={path}>
-      <Link className="block text-center px-2 py-2 hover:bg-accent hover:text-white rounded-2xl" key={path} to={path}>
+      <Link className="hover:bg-accent block rounded-2xl px-2 py-2 text-center hover:text-white" key={path} to={path}>
         {name}
       </Link>
     </li>
   ));
 
-  return <UserSelect avatar={user.avatar} name={user.fullName} actionSlot={<Logout />} navigationSlot={navigation} />;
+  return (
+    <>
+      <UserSelect
+        avatar={user.avatar}
+        name={user.fullName}
+        actionSlot={<Logout onBeforeLogout={() => setShowModal(true)} />}
+        navigationSlot={navigation}
+      />
+      {showModal && (
+        <Modal
+          className="w-1/3"
+          customMessage="Are you sure you want to sign out of your account?"
+          actionSlot={<Logout />}
+          onCancel={() => setShowModal(false)}
+        />
+      )}
+    </>
+  );
 };
 
 export default UserSelectWidget;
