@@ -1,20 +1,23 @@
 import EyeClosedIcon from '@shared/assets/icons/eye-closed-icon.svg?react';
 import EyeIcon from '@shared/assets/icons/eye-icon.svg?react';
-import SearchIcon from '@shared/assets/icons/search-icon.svg?react';
 import cn from '@shared/lib/utils/cn';
 import type { InputProps } from '@shared/ui/input/types';
 import { forwardRef, useState } from 'react';
+import SearchIcon from '@shared/assets/icons/search-icon.svg?react'
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, classNameInput, value, handleForButton, isSearch, isPassword, ...rest }, ref) => {
+  (
+    { className, classNameInput, value, handleForButton, isSearch, isPassword, type: inputType = 'text', ...rest },
+    ref,
+  ) => {
     const [showPassword, setShowPassword] = useState(false);
-    const type = isPassword ? 'password' : 'text';
-
-    const isInvalid = value && value?.length > 0 && value?.length < 3;
+    const type = isPassword ? (showPassword ? 'text' : 'password') : inputType;
+    const isInvalid = value && value.length > 0 && value.length < 3;
 
     return (
       <div className={cn('relative w-full', className)}>
         <input
+          {...rest}
           className={cn(
             'border-secondary outline-accent bg-bg-primary text-primary w-full rounded-3xl border-0 p-4 pr-14 shadow-md focus:outline-2',
             classNameInput,
@@ -23,11 +26,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               'text-red-600': isInvalid,
             },
           )}
-          type={showPassword ? 'text' : type}
+          type={type}
           ref={ref}
           value={value}
-          {...rest}
         />
+
         {isSearch && (
           <button
             className="text-accent absolute top-1/2 right-5 -translate-y-1/2 cursor-pointer disabled:opacity-50"
@@ -38,6 +41,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             <SearchIcon className="h-6.5 w-6.5" />
           </button>
         )}
+
         {isPassword && (
           <button
             className="text-primary absolute top-1/2 right-5 -translate-y-1/2 cursor-pointer"

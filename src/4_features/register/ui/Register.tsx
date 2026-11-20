@@ -45,6 +45,7 @@ const Register = () => {
             placeholder="Enter your password"
             autoComplete="new-password"
             id="new-password"
+            isPassword
             {...register('newPassword')}
           />
           {errors.newPassword?.message && (
@@ -57,6 +58,7 @@ const Register = () => {
             type="password"
             placeholder="Confirm your password"
             id="confirmPassword"
+            isPassword
             {...register('confirmPassword')}
           />
           {errors.confirmPassword?.message && (

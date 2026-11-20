@@ -40,6 +40,7 @@ const Login = () => {
             placeholder="Enter your password"
             autoComplete="current-password"
             id="current-password"
+            isPassword
             {...register('password')}
           />
           {errors.password?.message && <small className={cn('text-accent font-bold')}>{errors.password.message}</small>}
