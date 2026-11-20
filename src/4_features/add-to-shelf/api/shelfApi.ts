@@ -1,4 +1,4 @@
-import mapShelfError from '@entities/shelf/mappers/mapShelfError';
+import { mapShelfError } from '@entities/shelf';
 import type { AddToShelfArgs } from '@features/add-to-shelf/types';
 import { supabase } from '@shared/api/supabase/client';
 import supabaseApi from '@shared/api/supabase/supabaseApi';

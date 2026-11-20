@@ -1,4 +1,4 @@
-import Login from '@features/login/ui/Login';
+import Login from '@features/login';
 import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import FormWrapper from '@shared/ui/form-wrapper/FormWrapper';
 import LayoutFormWrapper from '@shared/ui/layout-form-wrapper/LayoutFormWrapper';

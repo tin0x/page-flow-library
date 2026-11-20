@@ -1,5 +1,5 @@
 import mapBookShelf from '@entities/shelf/mappers/mapBookShelf';
-import mapShelfError from '@entities/shelf/mappers/mapShelfError';
+import { mapShelfError } from '@entities/shelf';
 import type { BookShelf, BookShelfDTO, GetBookShelfArgs, GetBookShelfByIdsArgs } from '@entities/shelf/types';
 import { supabase } from '@shared/api/supabase/client';
 import supabaseApi from '@shared/api/supabase/supabaseApi';

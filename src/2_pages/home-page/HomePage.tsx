@@ -1,6 +1,6 @@
 import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import GreetingHeading from '@shared/ui/greeting-heading/GreetingHeading';
-import BooksSliderWidget from '@widgets/books-slider-widget/ui/BooksSliderWidget';
+import BooksSliderWidget from '@widgets/books-slider-widget';
 
 const HomePage = () => {
   useToggleTitle('Home');

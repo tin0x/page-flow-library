@@ -1,9 +1,9 @@
-import PrintDate from '@features/print-date/ui/PrintDate';
+import PrintDate from '@features/print-date';
 import SearchByName from '@features/search-by-name';
 import useScrollToTop from '@shared/lib/hooks/ui/useScrollToTop';
-import AsideWidget from '@widgets/aside-widget/ui/AsideWidget';
-import HeaderWidget from '@widgets/header-widget/ui/HeaderWidget';
-import UserSelectWidget from '@widgets/user-select-widget/ui/UserSelectWidget';
+import AsideWidget from '@widgets/aside-widget';
+import HeaderWidget from '@widgets/header-widget';
+import UserSelectWidget from '@widgets/user-select-widget';
 import { Outlet } from 'react-router-dom';
 
 const Layout = () => {

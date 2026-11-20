@@ -1,6 +1,6 @@
+import { ShelfItem } from '@entities/shelf'
 import type { Status } from '@entities/shelf/types';
-import ShelfItem from '@entities/shelf/ui/ShelfItem';
-import ChangeBookStatus from '@features/change-book-status/ui/ChangeBookStatus';
+import ChangeBookStatus from '@features/change-book-status';
 import RemoveFromShelf from '@features/remove-from-shelf';
 import useMinimumLoading from '@shared/lib/utils/useMinimumLoading';
 import Modal from '@shared/ui/modal/Modal';

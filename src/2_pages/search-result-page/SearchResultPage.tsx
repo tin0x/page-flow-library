@@ -1,6 +1,6 @@
 import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import BackButton from '@shared/ui/back-button/BackButton';
-import ResultListWidget from '@widgets/result-list-widget/ui/ResultListWidget';
+import ResultListWidget from '@widgets/result-list-widget';
 
 const SearchResultPage = () => {
   useToggleTitle('Search Result');

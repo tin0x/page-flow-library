@@ -1,6 +1,6 @@
-import SearchByFilters from '@features/search-by-filters/ui/SearchByFilters';
+import SearchByFilters from '@features/search-by-filters';
 import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
-import ResultListWidget from '@widgets/result-list-widget/ui/ResultListWidget';
+import ResultListWidget from '@widgets/result-list-widget';
 
 const SearchPage = () => {
   useToggleTitle('Search');

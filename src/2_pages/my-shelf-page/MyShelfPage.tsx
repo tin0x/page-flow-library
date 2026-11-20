@@ -1,7 +1,7 @@
 import { tabsData } from '@pages/my-shelf-page/constants';
 import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import ListOfTabs from '@shared/ui/list-of-tabs/ListOfTabs';
-import BookShelfListWidget from '@widgets/bookshelf-list-widget/ui/BookShelfListWidget';
+import BookShelfListWidget from '@widgets/bookshelf-list-widget';
 
 const MyShelfPage = () => {
   useToggleTitle('My Shelf');

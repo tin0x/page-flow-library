@@ -1,5 +1,5 @@
 import BackButton from '@shared/ui/back-button/BackButton';
-import BookWidget from '@widgets/book-widget/ui/BookWidget';
+import BookWidget from '@widgets/book-widget';
 
 const BookPage = () => {
   return (

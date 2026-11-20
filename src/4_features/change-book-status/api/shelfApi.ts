@@ -1,4 +1,4 @@
-import mapShelfError from '@entities/shelf/mappers/mapShelfError';
+import { mapShelfError } from '@entities/shelf';
 import type { ChangeBookStatusArgs } from '@features/change-book-status/types';
 import { supabase } from '@shared/api/supabase/client';
 import supabaseApi from '@shared/api/supabase/supabaseApi';

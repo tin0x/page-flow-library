@@ -1,4 +1,4 @@
-import Register from '@features/register/ui/Register';
+import Register from '@features/register';
 import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import FormWrapper from '@shared/ui/form-wrapper/FormWrapper';
 import LayoutFormWrapper from '@shared/ui/layout-form-wrapper/LayoutFormWrapper';
