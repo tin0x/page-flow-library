@@ -5,7 +5,7 @@ const supabaseApi = createApi({
   reducerPath: 'supabaseApi',
   baseQuery: fakeBaseQuery<AppError>(),
   endpoints: () => ({}),
-  tagTypes: ['Shelf'],
+  tagTypes: ['Shelf', 'User'],
 });
 
 export default supabaseApi;

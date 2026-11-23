@@ -1,7 +1,7 @@
 import { createAppError, type AppError } from '@shared/api/supabase/createAppError';
 import type { PostgrestError } from '@supabase/supabase-js';
 
-const mapProfileError = (error: PostgrestError): AppError => {
+const mapUserError = (error: PostgrestError): AppError => {
   switch (error.code) {
     case '23505':
       return createAppError(error.code, 'This username is already taken');
@@ -23,4 +23,4 @@ const mapProfileError = (error: PostgrestError): AppError => {
   }
 };
 
-export default mapProfileError;
+export default mapUserError;

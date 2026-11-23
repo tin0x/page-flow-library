@@ -1,4 +1,4 @@
-import mapProfileError from '@entities/user/mappers/mapUserError';
+import mapUserError from '@entities/user/mappers/mapUserError';
 import mapUserPreview from '@entities/user/mappers/mapUserPreview';
 import type { UserPreview } from '@entities/user/types';
 import { supabase } from '@shared/api/supabase/client';
@@ -12,7 +12,7 @@ const userApi = supabaseApi.injectEndpoints({
 
         if (error) {
           return {
-            error: mapProfileError(error),
+            error: mapUserError(error),
           };
         }
 
@@ -20,6 +20,7 @@ const userApi = supabaseApi.injectEndpoints({
           data: mapUserPreview(data),
         };
       },
+      providesTags: [{ type: 'User', id: 'ID' }],
     }),
   }),
 });
