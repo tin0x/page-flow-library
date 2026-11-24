@@ -1,7 +1,7 @@
+import { AuthContext } from '@entities/user';
 import { supabase } from '@shared/api/supabase/client';
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
-import AuthContext from './context';
 
 const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [session, setSession] = useState<Session | null>(null);

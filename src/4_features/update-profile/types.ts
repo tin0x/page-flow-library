@@ -3,17 +3,20 @@ export type UpdateUserArgs = {
     email: string;
   };
   user?: {
-    full_name: string;
+    id: string;
+    full_name?: string;
     avatar_url?: string;
   };
 };
 
 export type UpdateProfileProps = {
   auth?: {
-    email: string;
+    email?: string;
   };
   user?: {
-    fullName: string;
+    id?: string;
+    fullName?: string;
     avatarUrl?: string;
   };
+  isProfileInfoLoading: boolean;
 };

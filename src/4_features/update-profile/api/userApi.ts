@@ -18,7 +18,7 @@ const userApi = supabaseApi.injectEndpoints({
         }
 
         if (user) {
-          const { error: userError } = await supabase.from('users').update(user);
+          const { error: userError } = await supabase.from('users').update(user).eq('id', user?.id);
 
           if (userError) {
             return {

@@ -4,31 +4,43 @@ import type { UpdateProfileProps } from '@features/update-profile/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import cn from '@shared/lib/utils/cn';
 import Button from '@shared/ui/button/Button';
+import Image from '@shared/ui/image/Image';
 import Input from '@shared/ui/input/Input';
+import { useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
-const UpdateProfile = ({ user, auth }: UpdateProfileProps) => {
-  const defaultValues = {
-    fullName: user?.fullName ?? '',
-    avatar: user?.avatarUrl ?? '',
-    email: auth?.email ?? '',
-  };
+const UpdateProfile = ({ user, auth, isProfileInfoLoading }: UpdateProfileProps) => {
+  const defaultValues = useMemo<UpdateProfileForm>(
+    () => ({
+      fullName: user?.fullName ?? '',
+      avatar: user?.avatarUrl ?? '',
+      email: auth?.email ?? '',
+    }),
+    [user?.fullName, user?.avatarUrl, auth?.email],
+  );
 
   const {
     register,
     formState: { dirtyFields, isDirty, isValid, errors },
     setError,
     setValue,
+    reset,
     clearErrors,
     handleSubmit,
   } = useForm<UpdateProfileForm>({
-    mode: 'onSubmit',
-    reValidateMode: 'onChange',
-    defaultValues: { fullName: user?.fullName ?? '', avatar: user?.avatarUrl ?? '', email: auth?.email ?? '' },
+    mode: 'onChange',
+    defaultValues,
     resolver: zodResolver(UpdateProfileSchema),
   });
 
+  useEffect(() => {
+    if (isProfileInfoLoading) return;
+
+    reset(defaultValues);
+  }, [defaultValues, isProfileInfoLoading, reset]);
+
   const { onSubmit, onChangeAvatar, avatar, isLoading } = useUpdateProfile({
+    userId: user?.id ?? '',
     defaultValues,
     dirtyFields,
     setValue,
@@ -36,36 +48,49 @@ const UpdateProfile = ({ user, auth }: UpdateProfileProps) => {
     clearErrors,
   });
 
-  const { onChange: onRegisterAvatarChange, ...avatarRegister } = register('avatar');
+  const { ref: avatarRef, name: avatarName } = register('avatar');
 
-  console.log(avatar);
+  if (isProfileInfoLoading) {
+    return <p>Loading...</p>;
+  }
 
   return (
-    <form className="flex flex-col gap-2" onSubmit={handleSubmit(onSubmit)}>
-      <div className="flex min-h-30 flex-col gap-2 font-bold">
-        <label htmlFor="avatar">Avatar</label>
+    <form className="flex w-1/2 flex-col gap-2" onSubmit={handleSubmit(onSubmit)}>
+      <div className="flex min-h-30 flex-col items-center gap-2 font-bold">
+        <label className="rounded-circle w-max overflow-hidden border" htmlFor="avatar">
+          <Image className="h-60 w-60" type="avatar" src={avatar} />
+        </label>
+
         <Input
-          placeholder="Change your avatar"
-          onChange={(e) => {
-            onRegisterAvatarChange(e);
-            onChangeAvatar(e);
-          }}
+          ref={avatarRef}
+          name={avatarName}
+          className="sr-only"
+          type="file"
+          accept="image/*"
           id="avatar"
-          {...avatarRegister}
+          onChange={onChangeAvatar}
         />
+
         {errors.avatar?.message && <small className={cn('text-accent font-bold')}>{errors.avatar.message}</small>}
       </div>
+
       <div className="flex min-h-30 flex-col gap-2 font-bold">
         <label htmlFor="name">Full Name</label>
+
         <Input placeholder="Change your full name" autoComplete="name" id="name" {...register('fullName')} />
+
         {errors.fullName?.message && <small className={cn('text-accent font-bold')}>{errors.fullName.message}</small>}
       </div>
+
       <div className="flex min-h-30 flex-col gap-2 font-bold">
         <label htmlFor="email">Email</label>
+
         <Input placeholder="Change your email" autoComplete="email" id="email" {...register('email')} />
+
         {errors.email?.message && <small className={cn('text-accent font-bold')}>{errors.email.message}</small>}
       </div>
-      <Button type="submit" disabled={!isDirty || !isValid || isLoading}>
+
+      <Button type="submit" variant="primary" disabled={!isDirty || !isValid || isLoading}>
         Update Profile
       </Button>
     </form>

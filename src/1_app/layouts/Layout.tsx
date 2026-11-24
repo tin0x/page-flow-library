@@ -3,7 +3,8 @@ import SearchByName from '@features/search-by-name';
 import useScrollToTop from '@shared/lib/hooks/ui/useScrollToTop';
 import AsideWidget from '@widgets/aside-widget';
 import HeaderWidget from '@widgets/header-widget';
-import UserSelectWidget from '@widgets/user-select-widget';
+import { UserSelectWidget } from '@widgets/user-select-widget';
+
 import { Outlet } from 'react-router-dom';
 
 const Layout = () => {

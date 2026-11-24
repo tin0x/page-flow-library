@@ -1,2 +1,1 @@
-
-export { default } from './ui/UserSelectWidget'
+export { default as UserSelectWidget } from './ui/UserSelectWidget';

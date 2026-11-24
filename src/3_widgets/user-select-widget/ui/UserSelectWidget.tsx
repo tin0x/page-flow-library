@@ -1,4 +1,4 @@
-import UserSelect from '@entities/user';
+import { UserSelect } from '@entities/user';
 import Logout from '@features/logout';
 import Modal from '@shared/ui/modal/Modal';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';

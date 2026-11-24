@@ -1,5 +1,5 @@
 import App from '@app/App';
-import AuthProvider from '@app/providers/auth/AuthProvider';
+import AuthProvider from '@app/providers/AuthProvider';
 import ReduxProvider from '@app/providers/ReduxProvider';
 import '@app/styles/tailwind.css';
 import { StrictMode } from 'react';
