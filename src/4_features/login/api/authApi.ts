@@ -19,6 +19,7 @@ const authApi = supabaseApi.injectEndpoints({
           data: undefined,
         };
       },
+      invalidatesTags: [{ type: 'User', id: 'ID' }],
     }),
   }),
 });
