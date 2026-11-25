@@ -9,7 +9,7 @@ import Input from '@shared/ui/input/Input';
 import { useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
-const UpdateProfile = ({ user, auth, isProfileInfoLoading }: UpdateProfileProps) => {
+const UpdateProfile = ({ className, user, auth }: UpdateProfileProps) => {
   const defaultValues = useMemo<UpdateProfileForm>(
     () => ({
       fullName: user?.fullName ?? '',
@@ -34,10 +34,8 @@ const UpdateProfile = ({ user, auth, isProfileInfoLoading }: UpdateProfileProps)
   });
 
   useEffect(() => {
-    if (isProfileInfoLoading) return;
-
     reset(defaultValues);
-  }, [defaultValues, isProfileInfoLoading, reset]);
+  }, [defaultValues, reset]);
 
   const { onSubmit, onChangeAvatar, avatar, isLoading } = useUpdateProfile({
     userId: user?.id ?? '',
@@ -50,17 +48,16 @@ const UpdateProfile = ({ user, auth, isProfileInfoLoading }: UpdateProfileProps)
 
   const { ref: avatarRef, name: avatarName } = register('avatar');
 
-  if (isProfileInfoLoading) {
-    return <p>Loading...</p>;
-  }
-
   return (
-    <form className="flex w-1/2 flex-col gap-2" onSubmit={handleSubmit(onSubmit)}>
-      <div className="flex min-h-30 flex-col items-center gap-2 font-bold">
-        <label className="rounded-circle w-max overflow-hidden border" htmlFor="avatar">
+    <form className={cn('flex w-1/2 flex-col gap-2', className)} onSubmit={handleSubmit(onSubmit)}>
+      <div className="flex min-h-30 flex-col items-center gap-4 font-bold">
+        <label
+          className="rounded-circle hover:shadow-popover shadow-accent w-max overflow-hidden border transition-shadow"
+          htmlFor="avatar"
+        >
           <Image className="h-60 w-60" type="avatar" src={avatar} />
         </label>
-
+        <span>Change your avatar</span>
         <Input
           ref={avatarRef}
           name={avatarName}

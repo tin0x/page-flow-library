@@ -9,7 +9,7 @@ const Logout = ({ onBeforeLogout }: LogoutProps) => {
 
   return (
     <Button
-      className="rounded-2xl bg-red-600 px-2 py-2 text-white"
+      className="rounded-2xl bg-red-700 px-2 py-2 text-white"
       type="button"
       disabled={isLoading}
       onClick={handleClick}

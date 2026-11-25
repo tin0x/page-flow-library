@@ -10,6 +10,7 @@ export type UpdateUserArgs = {
 };
 
 export type UpdateProfileProps = {
+  className?: string;
   auth?: {
     email?: string;
   };
@@ -18,5 +19,4 @@ export type UpdateProfileProps = {
     fullName?: string;
     avatarUrl?: string;
   };
-  isProfileInfoLoading: boolean;
 };
