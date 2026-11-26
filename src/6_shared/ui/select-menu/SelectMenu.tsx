@@ -20,9 +20,9 @@ const SelectMenu = ({ className, buttonStyle, selectSlot, children, actionSlot }
         onClick={() => setShowMenu((prev) => !prev)}
       >
         {selectSlot}
-        <BottomArrow className={cn('h-7 w-7 transition-transform duration-200', { 'rotate-180': showMenu })} />
+        <BottomArrow className={cn('h-7 w-7 shrink-0 transition-transform duration-200', { 'rotate-180': showMenu })} />
       </button>
-      <Dropdown className="top-20 flex w-full flex-col gap-1" isOpen={showMenu}>
+      <Dropdown className="top-20 right-0 lg:left-0 flex w-70 lg:w-full flex-col gap-1" isOpen={showMenu}>
         <ul className="flex flex-col gap-1">{children}</ul>
         {actionSlot}
       </Dropdown>

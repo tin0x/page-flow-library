@@ -6,12 +6,12 @@ const UserSelect = ({ avatar, name, actionSlot, navigationSlot }: UserSelectProp
   const content = (
     <>
       <ProfileAvatar src={avatar} />
-      <span className="overflow-hidden text-ellipsis whitespace-nowrap">{name}</span>
+      <span className="hidden lg:block overflow-hidden text-ellipsis whitespace-nowrap">{name}</span>
     </>
   );
 
   return (
-    <SelectMenu className="max-w-75" actionSlot={actionSlot} selectSlot={content}>
+    <SelectMenu className="min-w-auto lg:min-w-50 max-w-75" actionSlot={actionSlot} selectSlot={content}>
       {navigationSlot}
     </SelectMenu>
   );

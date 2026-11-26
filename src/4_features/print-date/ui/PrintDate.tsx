@@ -6,7 +6,7 @@ const PrintDate = () => {
   const { time, date } = usePrintDate(60000);
 
   return (
-    <div className="font-digital bg-bg-primary rounded-3xl px-13 py-3.5 text-2xl font-bold shadow-md">
+    <div className="font-digital bg-bg-primary hidden rounded-3xl px-13 py-3.5 text-2xl font-bold shadow-md lg:block">
       <ul className="flex justify-between gap-10">
         <li>
           <div className="flex items-center gap-4">

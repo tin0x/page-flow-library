@@ -7,7 +7,7 @@ const SearchByName = () => {
   return (
     <form onSubmit={handleSubmit}>
       <Input
-        className="min-w-137.5 text-lg"
+        className="lg:min-w-137.5 w-max text-lg"
         value={value}
         onChange={handleInput}
         placeholder="Press the Enter key"
