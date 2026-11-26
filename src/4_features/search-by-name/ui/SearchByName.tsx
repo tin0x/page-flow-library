@@ -6,7 +6,13 @@ const SearchByName = () => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <Input className="min-w-137.5 text-lg" value={value} onChange={handleInput} placeholder="Press the Enter key" isSearch />
+      <Input
+        className="min-w-137.5 text-lg"
+        value={value}
+        onChange={handleInput}
+        placeholder="Press the Enter key"
+        isSearch
+      />
     </form>
   );
 };

@@ -8,13 +8,7 @@ const Loader = () => {
 
   return createPortal(
     <div className="bg-bg-primary fixed inset-0 z-50 flex items-center justify-center">
-      <ScaleLoader
-        color="#f27851"
-        height={70}
-        width={8}
-        radius={4}
-        margin={4}
-      />
+      <ScaleLoader color="#f27851" height={70} width={8} radius={4} margin={4} />
     </div>,
     portalRoot,
   );

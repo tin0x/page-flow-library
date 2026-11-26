@@ -19,7 +19,7 @@ const BookShelfListSkeleton = ({ count = 6 }: BookShelfListSkeletonProps) => {
                   <Skeleton count={1.5} />
                 </div>
                 <div className="flex items-center justify-between gap-2 border-t border-gray-400 pt-2">
-                  <div className='w-1/2'>
+                  <div className="w-1/2">
                     <Skeleton />
                   </div>
                   <div className="h-6 w-6 rounded-2xl">

@@ -1,2 +1,1 @@
-
-export { default } from './ui/Login'
+export { default } from './ui/Login';

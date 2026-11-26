@@ -21,7 +21,12 @@ const SearchByFilters = () => {
       </div>
       <div className="flex justify-between gap-10">
         <FilterCheckboxGroup filters={filterOptions} selectedFilters={filters.filters} onSelect={handleFilter} />
-        <Button className="w-max active:scale-95 scale-none duration-initial" disabled={!isValid} variant="primary" type="submit">
+        <Button
+          className="w-max scale-none duration-initial active:scale-95"
+          disabled={!isValid}
+          variant="primary"
+          type="submit"
+        >
           Apply
         </Button>
       </div>

@@ -10,11 +10,7 @@ const RemoveFromShelf = ({ style = 'button', bookId, onBeforeRemove, onRemoveSuc
   const handleClick = onBeforeRemove ?? handleRemoveFromShelf;
 
   return style === 'icon' ? (
-    <button
-      className={cn('text-secondary p-1 hover:text-red-500')}
-      onClick={handleClick}
-      disabled={isLoading}
-    >
+    <button className={cn('text-secondary p-1 hover:text-red-500')} onClick={handleClick} disabled={isLoading}>
       <TrashIcon className="h-6 w-6" />
     </button>
   ) : (

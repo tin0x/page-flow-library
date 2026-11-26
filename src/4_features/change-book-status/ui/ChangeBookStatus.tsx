@@ -14,7 +14,11 @@ const ChangeBookStatus = ({ status, bookId, children }: ChangeBookStatusProps) =
   const { handleChangeStatus, isLoading } = useChangeBookStatus({ status, bookId });
 
   return (
-    <Button className={cn(`text-white border-2 py-2 text-[16px] rounded-full ${statusButton[status]}`)} disabled={isLoading} onClick={handleChangeStatus}>
+    <Button
+      className={cn(`rounded-full border-2 py-2 text-[16px] text-white ${statusButton[status]}`)}
+      disabled={isLoading}
+      onClick={handleChangeStatus}
+    >
       {children}
     </Button>
   );

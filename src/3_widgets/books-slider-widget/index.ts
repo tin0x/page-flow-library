@@ -1,2 +1,1 @@
-
-export { default } from './ui/BooksSliderWidget'
+export { default } from './ui/BooksSliderWidget';

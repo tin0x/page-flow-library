@@ -16,7 +16,7 @@ const ProfileWidget = () => {
   return (
     <section className="flex justify-between gap-20">
       <UpdateProfile className="flex-1" user={user} auth={auth} />
-      <div className='w-0.5 h-full bg-gray-300'></div>
+      <div className="h-full w-0.5 bg-gray-300"></div>
       <div className={cn('bg-bg-primary flex flex-1 flex-col gap-10 self-start rounded-2xl p-4')}>
         <p className="text-lg font-bold italic">
           Your account will be permanently deleted along with all your data. You will have the option to cancel this

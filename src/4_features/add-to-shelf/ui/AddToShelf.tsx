@@ -6,7 +6,7 @@ const AddToShelf = ({ currentBook }: AddToShelfProps) => {
   const { isLoading, handleAddToShelf } = useAddToShelf(currentBook);
 
   return (
-    <Button className="bg-accent text-white w-full" disabled={isLoading} onClick={handleAddToShelf}>
+    <Button className="bg-accent w-full text-white" disabled={isLoading} onClick={handleAddToShelf}>
       Add To Shelf
     </Button>
   );

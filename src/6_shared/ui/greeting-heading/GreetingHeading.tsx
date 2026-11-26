@@ -16,7 +16,7 @@ const GreetingHeading = () => {
     return () => clearInterval(id);
   }, []);
 
-  return <p className="text-primary font-bold text-3xl">{greeting}</p>;
+  return <p className="text-primary text-3xl font-bold">{greeting}</p>;
 };
 
 export default GreetingHeading;

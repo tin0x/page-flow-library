@@ -7,7 +7,7 @@ const BookCardSkeleton = () => {
         <div className="h-120 w-75 shrink-0 overflow-hidden rounded-xl">
           <Skeleton className="h-full w-full" />
         </div>
-        <div className="flex flex-col gap-5 w-full">
+        <div className="flex w-full flex-col gap-5">
           <div>
             <Skeleton className="py-1" />
           </div>

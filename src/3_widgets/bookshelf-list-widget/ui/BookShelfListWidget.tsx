@@ -1,4 +1,4 @@
-import { ShelfItem } from '@entities/shelf'
+import { ShelfItem } from '@entities/shelf';
 import type { Status } from '@entities/shelf/types';
 import ChangeBookStatus from '@features/change-book-status';
 import RemoveFromShelf from '@features/remove-from-shelf';

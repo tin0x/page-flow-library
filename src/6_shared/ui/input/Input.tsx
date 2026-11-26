@@ -3,7 +3,7 @@ import EyeIcon from '@shared/assets/icons/eye-icon.svg?react';
 import cn from '@shared/lib/utils/cn';
 import type { InputProps } from '@shared/ui/input/types';
 import { forwardRef, useState } from 'react';
-import SearchIcon from '@shared/assets/icons/search-icon.svg?react'
+import SearchIcon from '@shared/assets/icons/search-icon.svg?react';
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
   (

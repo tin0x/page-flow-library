@@ -6,7 +6,7 @@ const SearchResultPage = () => {
   useToggleTitle('Search Result');
 
   return (
-    <div className="flex-1 gap-10 flex flex-col">
+    <div className="flex flex-1 flex-col gap-10">
       <BackButton />
       <ResultListWidget />
     </div>

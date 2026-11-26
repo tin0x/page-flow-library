@@ -1,2 +1,1 @@
-
-export { default } from './ui/ResultListWidget'
+export { default } from './ui/ResultListWidget';

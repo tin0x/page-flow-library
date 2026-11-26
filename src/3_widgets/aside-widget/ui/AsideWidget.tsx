@@ -41,7 +41,7 @@ const AsideWidget = ({ className }: AsideWidgetProps) => {
           </ul>
         </nav>
       </div>
-      <p className="text-secondary text-center px-4">{`© ${new Date().getUTCFullYear()} Page Flow Library. Licensed under MIT.`}</p>
+      <p className="text-secondary px-4 text-center">{`© ${new Date().getUTCFullYear()} Page Flow Library. Licensed under MIT.`}</p>
     </div>
   );
 };
