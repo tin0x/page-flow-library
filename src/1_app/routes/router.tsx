@@ -2,15 +2,16 @@ import AuthLayout from '@app/layouts/AuthLayout';
 import Layout from '@app/layouts/Layout';
 import ProtectedOnlyPublic from '@app/routes/ProtectedOnlyPublic';
 import ProtectedRoute from '@app/routes/ProtectedRoute';
-import BookPage from '@pages/book-page'
+import AboutPage from '@pages/about-page';
+import BookPage from '@pages/book-page';
 import ErrorPage from '@pages/error-page';
-import HomePage from '@pages/home-page'
-import LoginPage from '@pages/login-page'
-import MyShelfPage from '@pages/my-shelf-page'
-import ProfilePage from '@pages/profile-page'
-import RegisterPage from '@pages/register-page'
-import SearchPage from '@pages/search-page'
-import SearchResultPage from '@pages/search-result-page'
+import HomePage from '@pages/home-page';
+import LoginPage from '@pages/login-page';
+import MyShelfPage from '@pages/my-shelf-page';
+import ProfilePage from '@pages/profile-page';
+import RegisterPage from '@pages/register-page';
+import SearchPage from '@pages/search-page';
+import SearchResultPage from '@pages/search-result-page';
 import { createBrowserRouter } from 'react-router-dom';
 
 const router = createBrowserRouter([
@@ -45,6 +46,10 @@ const router = createBrowserRouter([
           {
             path: 'profile',
             element: <ProfilePage />,
+          },
+          {
+            path: 'about',
+            element: <AboutPage />,
           },
         ],
       },

@@ -11,7 +11,7 @@ const Layout = () => {
   useScrollToTop();
 
   return (
-    <div className="grid flex-1 grid-cols-[auto_1fr] grid-rows-[1fr]">
+    <div className="grid flex-1 grid-cols-[300px_1fr] grid-rows-[1fr]">
       <aside>
         <AsideWidget />
       </aside>
