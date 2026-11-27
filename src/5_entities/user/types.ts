@@ -3,6 +3,7 @@ export type ProfileAvatarProps = {
 };
 
 export type UserSelectProps = {
+  className?: string;
   avatar: string;
   name: string;
   actionSlot: React.ReactNode;

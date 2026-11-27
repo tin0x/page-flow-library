@@ -5,10 +5,11 @@ import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder';
 import UserSelectSkeleton from '@shared/ui/skeletons/user-select-skeleton/UserSelectSkeleton';
 import { selectNavigation } from '@widgets/user-select-widget/constants';
 import useFetchUserPreview from '@widgets/user-select-widget/model/useFetchUserPreview';
+import type { UserSelectWidgetProps } from '@widgets/user-select-widget/types';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-const UserSelectWidget = () => {
+const UserSelectWidget = ({ className }: UserSelectWidgetProps) => {
   const { user, isLoading, isError, refetch } = useFetchUserPreview();
   const [showModal, setShowModal] = useState(false);
 
@@ -31,6 +32,7 @@ const UserSelectWidget = () => {
   return (
     <>
       <UserSelect
+        className={className}
         avatar={user.avatar}
         name={user.fullName}
         actionSlot={<Logout onBeforeLogout={() => setShowModal(true)} />}
