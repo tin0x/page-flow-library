@@ -8,8 +8,8 @@ const AboutAuthorCard = ({ name, photo, birthDate, deathDate, bio }: AboutAuthor
         <span className="text-accent">About</span>
         Author
       </h3>
-      <div className="flex items-center justify-between gap-30">
-        <div className="text-accent flex flex-col gap-6 text-xl">
+      <div className="flex flex-col-reverse items-center justify-between gap-10 md:flex-row md:items-start md:gap-30">
+        <div className="text-accent flex w-full min-w-0 flex-1 flex-col gap-6 text-xl">
           <p>
             Full Name: <span className="text-primary">{name}</span>
           </p>
@@ -21,11 +21,15 @@ const AboutAuthorCard = ({ name, photo, birthDate, deathDate, bio }: AboutAuthor
               Death Date: <span className="text-primary">{deathDate}</span>
             </p>
           )}
-          <p>
+          <p className="md:line-clamp-40 wrap-break-word text-justify md:text-left">
             Bio: <span className="text-primary">{bio}</span>
           </p>
         </div>
-        <Image className="rounded-circle h-75 w-75" type="avatar" src={photo} />
+        <Image
+          className="rounded-circle h-75 w-75 max-w-full shrink-0"
+          type="avatar"
+          src={photo}
+        />
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ body {
 html {
   font-family: 'Inter', 'Arial', sans-serif;
   font-weight: 400;
-  font-size: 16px;
+  font-size: 13px;
   scroll-behavior: smooth;
   scrollbar-width: thin;
 }
@@ -34,5 +34,11 @@ html {
 
   #custom-cursor {
     display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
   }
 }
