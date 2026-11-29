@@ -6,7 +6,7 @@ const HomePage = () => {
   useToggleTitle('Home');
 
   return (
-    <div className="flex flex-col gap-12.5">
+    <div className="flex flex-col gap-10 lg:gap-12.5">
       <GreetingHeading />
       <BooksSliderWidget title="Trending this Week" category={{ type: 'trending', value: 'weekly' }} />
       <BooksSliderWidget title="Classic Fiction" category={{ type: 'subjects', value: 'fiction' }} />

@@ -4,11 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --mode development --host",
+    "dev": "vite",
     "dev:remote": "vite --mode remote --host",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build --mode remote",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "vite preview --host",
     "format": "prettier --write .",
     "test": "vitest"
   },

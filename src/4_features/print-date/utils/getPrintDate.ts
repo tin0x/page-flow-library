@@ -1,6 +1,6 @@
-import type { PrintDate } from '@features/print-date/types';
+import type { PrintDateState } from '@features/print-date/types';
 
-const getPrintDate = (now: Date): PrintDate => {
+const getPrintDate = (now: Date): PrintDateState => {
   const time = Intl.DateTimeFormat('en-GB', {
     timeStyle: 'short',
     hour12: true,

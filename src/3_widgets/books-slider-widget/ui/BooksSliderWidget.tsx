@@ -24,11 +24,11 @@ const BooksSliderWidget = ({ title, category }: BooksSliderWidgetProps) => {
   return (
     <SliderContainer title={title}>
       {books.map((book) => (
-        <li className="min-w-0 shrink-0 grow-0 basis-50" key={book.id}>
+        <li className="min-w-0 shrink-0 grow-0 basis-40 lg:basis-50" key={book.id}>
           <Link to={`book?bookKey=${book.id}&authorKey=${book.authorKey}`}>
             <BookItem
               className="hover:shadow-accent flex-col gap-5 transition-transform duration-300 hover:scale-97 hover:shadow-lg"
-              imageClass="w-full h-[215px]"
+              imageClass="w-full h-53.75"
               cover={book.cover}
               title={book.title}
               author={book.author}
