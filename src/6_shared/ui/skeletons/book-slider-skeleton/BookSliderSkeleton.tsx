@@ -16,7 +16,7 @@ const BookSliderSkeleton = ({ numberOfElements = 10 }: BookSliderSkeletonProps) 
               <li className="min-w-0 shrink-0 grow-0 basis-40 lg:basis-50" key={i}>
                 <BookItemSkeleton
                   className="flex-col gap-5 transition-transform duration-300 hover:scale-97"
-                  imageClass="w-full h-[215px]"
+                  imageClass="w-full h-53.75"
                 />
               </li>
             ))}
