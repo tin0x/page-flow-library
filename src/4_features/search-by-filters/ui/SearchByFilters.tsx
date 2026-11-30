@@ -10,19 +10,19 @@ const SearchByFilters = () => {
 
   return (
     <form className="flex flex-col gap-8 text-lg" onSubmit={handleSubmit}>
-      <div className="flex gap-10">
+      <div className="flex flex-col gap-5 xl:flex-row xl:gap-10">
         <Input
-          className="min-w-137.5"
+          className="w-full sm:min-w-137.5"
           onChange={handleInput}
           value={filters.search}
           placeholder="Press the Enter key"
         />
         <Select title="Sorted By" options={selectOptions} selectedValue={filters.sort} onSelect={handleSelect} />
       </div>
-      <div className="flex justify-between gap-10">
+      <div className="flex flex-col justify-between gap-10 sm:flex-row">
         <FilterCheckboxGroup filters={filterOptions} selectedFilters={filters.filters} onSelect={handleFilter} />
         <Button
-          className="w-max scale-none duration-initial active:scale-95"
+          className="w-full scale-none duration-initial active:scale-95 sm:w-max"
           disabled={!isValid}
           variant="primary"
           type="submit"

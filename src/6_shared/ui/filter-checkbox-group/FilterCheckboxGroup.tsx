@@ -3,7 +3,7 @@ import type { FilterCheckboxGroupProps } from '@shared/ui/filter-checkbox-group/
 
 const FilterCheckboxGroup = ({ filters, selectedFilters, onSelect }: FilterCheckboxGroupProps) => {
   return (
-    <ul className="flex flex-wrap gap-5">
+    <ul className="flex flex-wrap justify-center sm:justify-stretch gap-5">
       {filters.map((filter) => {
         const isActive = selectedFilters.includes(filter.value);
 
