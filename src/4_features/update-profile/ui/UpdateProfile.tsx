@@ -49,7 +49,7 @@ const UpdateProfile = ({ className, user, auth }: UpdateProfileProps) => {
   const { ref: avatarRef, name: avatarName } = register('avatar');
 
   return (
-    <form className={cn('flex w-1/2 flex-col gap-2', className)} onSubmit={handleSubmit(onSubmit)}>
+    <form className={cn('flex flex-col gap-2', className)} onSubmit={handleSubmit(onSubmit)}>
       <div className="flex min-h-30 flex-col items-center gap-4 font-bold">
         <label
           className="rounded-circle hover:shadow-popover shadow-accent w-max overflow-hidden border transition-shadow"
@@ -74,7 +74,7 @@ const UpdateProfile = ({ className, user, auth }: UpdateProfileProps) => {
       <div className="flex min-h-30 flex-col gap-2 font-bold">
         <label htmlFor="name">Full Name</label>
 
-        <Input placeholder="Change your full name" autoComplete="name" id="name" {...register('fullName')} />
+        <Input classNameInput='p-4' placeholder="Change your full name" autoComplete="name" id="name" {...register('fullName')} />
 
         {errors.fullName?.message && <small className={cn('text-accent font-bold')}>{errors.fullName.message}</small>}
       </div>
@@ -82,12 +82,12 @@ const UpdateProfile = ({ className, user, auth }: UpdateProfileProps) => {
       <div className="flex min-h-30 flex-col gap-2 font-bold">
         <label htmlFor="email">Email</label>
 
-        <Input placeholder="Change your email" autoComplete="email" id="email" {...register('email')} />
+        <Input classNameInput='p-4' placeholder="Change your email" autoComplete="email" id="email" {...register('email')} />
 
         {errors.email?.message && <small className={cn('text-accent font-bold')}>{errors.email.message}</small>}
       </div>
 
-      <Button type="submit" variant="primary" disabled={!isDirty || !isValid || isLoading}>
+      <Button className='p-3' type="submit" variant="primary" disabled={!isDirty || !isValid || isLoading}>
         Update Profile
       </Button>
     </form>

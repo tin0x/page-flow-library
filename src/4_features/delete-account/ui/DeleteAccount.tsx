@@ -9,7 +9,7 @@ const DeleteAccount = ({ className, beforeDeleteAccount }: DeleteAccountProps) =
   const handleClick = beforeDeleteAccount ?? onDeleteAccount;
 
   return (
-    <Button className={cn('bg-red-700 text-white', className)} disabled={isLoading} onClick={handleClick}>
+    <Button className={cn('bg-red-700 text-white p-3', className)} disabled={isLoading} onClick={handleClick}>
       Delete Account
     </Button>
   );
