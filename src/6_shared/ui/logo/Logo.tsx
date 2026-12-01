@@ -1,9 +1,10 @@
+import cn from '@shared/lib/utils/cn';
 import type { LogoProps } from '@shared/ui/logo/types';
 import { Link } from 'react-router-dom';
 
-const Logo = ({ path }: LogoProps) => {
+const Logo = ({ className, path }: LogoProps) => {
   const content = (
-    <h1 className="font-revue line-clamp-2 w-max text-center text-[30px] font-bold">
+    <h1 className={cn('font-revue line-clamp-2 w-max text-center text-[30px] font-bold', className)}>
       Page Flow <span className="text-accent block">Library</span>
     </h1>
   );

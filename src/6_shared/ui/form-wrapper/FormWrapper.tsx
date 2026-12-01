@@ -7,8 +7,13 @@ const FormWrapper = ({ className, title, subtitle, hintText, linkText, hintPath,
   const hasHint = hintPath && hintText && linkText;
 
   return (
-    <div className={cn('flex h-full w-full flex-col items-center gap-5 rounded-xl bg-white px-17.5 py-15', className)}>
-      <Logo />
+    <div
+      className={cn(
+        'flex h-full w-full md:w-1/2 mx-auto flex-col items-center shadow-popover gap-5 rounded-xl bg-white px-10 py-8 xl:px-17.5 xl:py-15',
+        className,
+      )}
+    >
+      <Logo className='text-[20px] md:text-[30px]' />
       <div className="flex flex-col items-center gap-4">
         <h1 className="text-xl">{title}</h1>
         <span className="text-primary">{subtitle}</span>

@@ -8,7 +8,7 @@ const LoginPage = () => {
 
   return (
     <LayoutFormWrapper>
-      <section className="absolute top-1/2 left-1/2 z-1000 w-1/3 -translate-1/2">
+      <section className="absolute top-1/2 left-1/2 z-1000 w-full md:px-0 px-5 -translate-1/2">
         <FormWrapper
           title="Welcome Back !"
           subtitle="Sign in to continue to your digital library"

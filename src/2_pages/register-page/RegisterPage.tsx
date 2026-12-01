@@ -1,3 +1,4 @@
+// RegisterPage.tsx
 import Register from '@features/register';
 import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import FormWrapper from '@shared/ui/form-wrapper/FormWrapper';
@@ -8,7 +9,7 @@ const RegisterPage = () => {
 
   return (
     <LayoutFormWrapper>
-      <section className="absolute top-1/2 left-1/2 z-1000 w-1/3 -translate-1/2">
+      <section className="relative z-10 flex min-h-full w-full items-center justify-center px-5 py-8 md:px-0">
         <FormWrapper
           title="Registration"
           subtitle="For home & research use"
