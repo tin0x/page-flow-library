@@ -5,12 +5,12 @@ import { useParams } from 'react-router-dom';
 
 const useGetBookshelf = () => {
   const { tab = 'all' } = useParams<{ tab?: Status }>();
-  const { data, isLoading, isFetching, isError, refetch } = useGetBookShelfQuery(tab ? { status: tab } : skipToken);
+  const { data, isLoading, isError, refetch } = useGetBookShelfQuery(tab ? { status: tab } : skipToken);
 
   return {
     bookShelf: data ?? [],
     isEmpty: data?.length === 0,
-    isLoading: isLoading || isFetching,
+    isLoading: isLoading,
     isError,
     refetch,
   };

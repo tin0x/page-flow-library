@@ -64,7 +64,6 @@ const BookShelfListWidget = () => {
       </ul>
       {selectedBookId && (
         <Modal
-          className="w-1/3"
           customMessage={`Are you sure you want to remove the book from the shelf titled "${currentBookTitle}"`}
           onCancel={() => setSelectedBookId(null)}
           actionSlot={<RemoveFromShelf onRemoveSuccess={onRemoveSuccess} bookId={selectedBookId} style="button" />}

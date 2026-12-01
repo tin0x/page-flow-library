@@ -27,7 +27,6 @@ const ProfileWidget = () => {
       </div>
       {showModal && (
         <Modal
-          className="w-1/3"
           customMessage="After this action, your account will be permanently deleted! Are you sure you want to do this?"
           actionSlot={<DeleteAccount />}
           onCancel={() => setShowModal(false)}

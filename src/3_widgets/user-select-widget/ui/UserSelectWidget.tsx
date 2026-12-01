@@ -40,7 +40,6 @@ const UserSelectWidget = ({ className }: UserSelectWidgetProps) => {
       />
       {showModal && (
         <Modal
-          className="w-1/3"
           customMessage="Are you sure you want to sign out of your account?"
           actionSlot={<Logout />}
           onCancel={() => setShowModal(false)}

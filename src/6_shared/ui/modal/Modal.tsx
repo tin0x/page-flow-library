@@ -11,10 +11,10 @@ const Modal = ({ className, customMessage, actionSlot, onCancel }: ModalProps) =
   const message = customMessage ? customMessage : 'Are you sure you want to perform this action?';
 
   return createPortal(
-    <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/50">
+    <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/50 px-4">
       <div
         className={cn(
-          'bg-bg-primary flex min-h-1/4 w-1/2 flex-col justify-between gap-4 rounded-2xl px-6 py-10',
+          'bg-bg-primary flex md:min-h-1/4 w-full flex-col justify-between gap-10 rounded-2xl px-6 py-10 md:w-1/2 2xl:w-1/3',
           className,
         )}
         ref={modalRef}
