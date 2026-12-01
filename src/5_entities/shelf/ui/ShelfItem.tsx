@@ -22,8 +22,9 @@ const ShelfItem = ({ book, shelfInfo, renderStatusAction, actionSlots }: ShelfIt
         />
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between overflow-hidden">
+      <div className="flex flex-1 flex-col justify-between min-w-0">
         <SelectMenu
+          className="min-w-auto"
           buttonStyle={cn('py-2 border-2', {
             'bg-tab-all': status === 'all',
             'bg-tab-reading border-tab-reading-accent': status === 'reading',

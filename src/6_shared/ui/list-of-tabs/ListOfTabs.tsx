@@ -4,9 +4,12 @@ import { NavLink } from 'react-router-dom';
 
 const ListOfTabs = ({ tabs }: ListOfTabsProps) => {
   return (
-    <ul className="bg-bg-primary flex w-max overflow-hidden rounded-full py-4 text-xl shadow-md">
+    <ul className="flex self-center text-xl sm:self-start md:w-max">
       {tabs.map((tab) => (
-        <li key={tab.path}>
+        <li
+          className="bg-bg-primary overflow-hidden py-4 shadow-md first:rounded-l-full last:rounded-r-full"
+          key={tab.path}
+        >
           <NavLink
             to={tab.path}
             className={({ isActive }) =>
