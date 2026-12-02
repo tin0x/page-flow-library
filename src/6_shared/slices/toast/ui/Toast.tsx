@@ -45,9 +45,9 @@ const Toast = () => {
           'text-yellow-500': type === 'warning',
         })}
       />
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 min-w-0">
         <span className="text-2xl">{title}</span>
-        {customMessage && <p className="text-lg">{customMessage}</p>}
+        {customMessage && <p className="text-lg text-ellipsis overflow-hidden">{customMessage}</p>}
       </div>
     </div>,
     document.querySelector('#modal-root')!,
