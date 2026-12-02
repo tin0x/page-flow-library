@@ -1,6 +1,8 @@
 import { useUpdateProfileMutation } from '@features/update-profile/api/userApi';
 import type { UpdateUserArgs } from '@features/update-profile/types';
 import type { AppError } from '@shared/api/supabase/createAppError';
+import useAppDispatch from '@shared/lib/hooks/redux/useAppDispatch';
+import { showToast } from '@shared/slices/toast/model/toastSlice';
 import { useEffect, useState } from 'react';
 import type { DefaultValues, FormState, UseFormClearErrors, UseFormSetError, UseFormSetValue } from 'react-hook-form';
 import type { UpdateProfileForm } from './../schemas/UpdateProfileSchema';
@@ -23,6 +25,7 @@ const useUpdateProfile = ({
   clearErrors: UseFormClearErrors<UpdateProfileForm>;
   dirtyFields: FormState<UpdateProfileForm>['dirtyFields'];
 }) => {
+  const dispatch = useAppDispatch();
   const [updateProfile, { isLoading }] = useUpdateProfileMutation();
   const [avatar, setAvatar] = useState(defaultValues?.avatar ?? '');
 
@@ -115,8 +118,8 @@ const useUpdateProfile = ({
     try {
       await updateProfile(payload).unwrap();
     } catch (err) {
-      const error = err as AppError;
-      console.log(error.message);
+      const apiError = err as AppError;
+      dispatch(showToast({ type: 'error', customMessage: apiError.message }));
     }
   };
 

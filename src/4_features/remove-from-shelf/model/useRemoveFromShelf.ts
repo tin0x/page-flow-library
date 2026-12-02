@@ -1,7 +1,10 @@
 import { useRemoveFromShelfMutation } from '@features/remove-from-shelf/api/shelfApi';
 import type { AppError } from '@shared/api/supabase/createAppError';
+import useAppDispatch from '@shared/lib/hooks/redux/useAppDispatch';
+import { showToast } from '@shared/slices/toast/model/toastSlice';
 
 const useRemoveFromShelf = (bookId: string, onRemoveSuccess?: () => void) => {
+  const dispatch = useAppDispatch();
   const [removeFromShelf, { isLoading }] = useRemoveFromShelfMutation();
 
   const handleRemoveFromShelf = async () => {
@@ -10,7 +13,7 @@ const useRemoveFromShelf = (bookId: string, onRemoveSuccess?: () => void) => {
       onRemoveSuccess?.();
     } catch (err) {
       const apiError = err as AppError;
-      console.log(apiError.message);
+      dispatch(showToast({ type: 'error', customMessage: apiError.message }));
     }
   };
 
