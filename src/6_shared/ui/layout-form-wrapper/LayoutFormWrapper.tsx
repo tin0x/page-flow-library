@@ -1,4 +1,3 @@
-// LayoutFormWrapper.tsx
 import BgVector from '@shared/assets/icons/bg-vector.svg?react';
 import cn from '@shared/lib/utils/cn';
 import type { LayoutFormWrapperProps } from '@shared/ui/layout-form-wrapper/types';

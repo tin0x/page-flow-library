@@ -4,7 +4,7 @@ import BookWidget from '@widgets/book-widget';
 const BookPage = () => {
   return (
     <div className="flex flex-col gap-10">
-      <BackButton name="Back to results" />
+      <BackButton />
       <BookWidget />
     </div>
   );

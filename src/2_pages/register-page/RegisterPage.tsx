@@ -1,4 +1,3 @@
-// RegisterPage.tsx
 import Register from '@features/register';
 import useToggleTitle from '@shared/lib/hooks/ui/useToggleTitle';
 import FormWrapper from '@shared/ui/form-wrapper/FormWrapper';

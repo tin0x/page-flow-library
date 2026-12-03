@@ -9,3 +9,5 @@ export const pathToImage = ({ id, type, entity, size = 'medium' }: PathToImagePr
 
   return `https://covers.openlibrary.org/b/${type}/${id}-${currentSize}.jpg`;
 };
+
+
