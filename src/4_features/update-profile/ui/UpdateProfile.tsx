@@ -6,8 +6,8 @@ import cn from '@shared/lib/utils/cn';
 import Button from '@shared/ui/button/Button';
 import Image from '@shared/ui/image/Image';
 import Input from '@shared/ui/input/Input';
-import { useEffect, useMemo } from 'react';
-import { useForm } from 'react-hook-form';
+import { useMemo } from 'react';
+import { useForm, useFormState } from 'react-hook-form';
 
 const UpdateProfile = ({ className, user, auth }: UpdateProfileProps) => {
   const defaultValues = useMemo<UpdateProfileForm>(
@@ -19,23 +19,14 @@ const UpdateProfile = ({ className, user, auth }: UpdateProfileProps) => {
     [user?.fullName, user?.avatarUrl, auth?.email],
   );
 
-  const {
-    register,
-    formState: { dirtyFields, isDirty, isValid, errors },
-    setError,
-    setValue,
-    reset,
-    clearErrors,
-    handleSubmit,
-  } = useForm<UpdateProfileForm>({
+  const { control, register, reset, setError, setValue, clearErrors, handleSubmit } = useForm<UpdateProfileForm>({
     mode: 'onChange',
-    defaultValues,
+    values: defaultValues,
+    resetOptions: { keepDirtyValues: true },
     resolver: zodResolver(UpdateProfileSchema),
   });
 
-  useEffect(() => {
-    reset(defaultValues);
-  }, [defaultValues, reset]);
+  const { dirtyFields, isDirty, isValid, errors } = useFormState({ control });
 
   const { onSubmit, onChangeAvatar, avatar, isLoading } = useUpdateProfile({
     userId: user?.id ?? '',
@@ -43,6 +34,7 @@ const UpdateProfile = ({ className, user, auth }: UpdateProfileProps) => {
     dirtyFields,
     setValue,
     setError,
+    reset,
     clearErrors,
   });
 
@@ -74,7 +66,13 @@ const UpdateProfile = ({ className, user, auth }: UpdateProfileProps) => {
       <div className="flex min-h-30 flex-col gap-2 font-bold">
         <label htmlFor="name">Full Name</label>
 
-        <Input classNameInput='p-4' placeholder="Change your full name" autoComplete="name" id="name" {...register('fullName')} />
+        <Input
+          classNameInput="p-4"
+          placeholder="Change your full name"
+          autoComplete="name"
+          id="name"
+          {...register('fullName')}
+        />
 
         {errors.fullName?.message && <small className={cn('text-accent font-bold')}>{errors.fullName.message}</small>}
       </div>
@@ -82,12 +80,18 @@ const UpdateProfile = ({ className, user, auth }: UpdateProfileProps) => {
       <div className="flex min-h-30 flex-col gap-2 font-bold">
         <label htmlFor="email">Email</label>
 
-        <Input classNameInput='p-4' placeholder="Change your email" autoComplete="email" id="email" {...register('email')} />
+        <Input
+          classNameInput="p-4"
+          placeholder="Change your email"
+          autoComplete="email"
+          id="email"
+          {...register('email')}
+        />
 
         {errors.email?.message && <small className={cn('text-accent font-bold')}>{errors.email.message}</small>}
       </div>
 
-      <Button className='p-3' type="submit" variant="primary" disabled={!isDirty || !isValid || isLoading}>
+      <Button className="p-3" type="submit" variant="primary" disabled={!isDirty || !isValid || isLoading}>
         Update Profile
       </Button>
     </form>
