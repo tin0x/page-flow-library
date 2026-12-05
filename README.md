@@ -17,6 +17,7 @@ The development workflow also follows consistent **Git conventions**.
 ## Live Demo
 
 - **Deployed App:** [Link to Deployment](https://page-flow-library.vercel.app/)
+- **Design Core:** UI/UX concept inspired by [Figma Community](https://www.figma.com/community/file/1223285025012921986/my-book-shelf)
 - **Books API:** [Open Library API](https://openlibrary.org/developers/api)
 - **Supabase SDK:** [Link to BaaS](https://supabase.com/docs/guides/getting-started/quickstarts/reactjs)
 
